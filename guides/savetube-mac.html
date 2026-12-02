@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaveTube on Mac</title>
+<style>
+:root{--bg:#0b0c12;--card:#14161f;--line:#262a38;--ink:#eef0f6;--mut:#9aa1b5;--a1:#3b82f6;--a2:#a855f7;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--code:#07080d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 6px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0 0 20px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s}
+.pc{font-size:13px;color:var(--mut);margin-bottom:28px}
+h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--a1);margin:36px 0 14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin-bottom:14px;transition:border-color .2s,opacity .2s}
+.step.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));opacity:.72}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.hd h3{margin:0;font-size:18px;line-height:1.35;flex:1;padding-top:3px}
+.chk{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);cursor:pointer;padding-top:5px;user-select:none}
+.chk input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+.body{margin:10px 0 0 44px}
+.body p{margin:8px 0}
+.body ol,.body ul{margin:8px 0;padding-left:20px}
+.body li{margin:4px 0}
+mark{background:rgba(251,191,36,.2);color:var(--warn);padding:1px 6px;border-radius:6px;font-weight:600}
+b{color:#fff}
+code.i{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:14px Consolas,Menlo,monospace;color:#c4b5fd}
+.cb{position:relative;margin:10px 0;background:var(--code);border:1px solid var(--line);border-radius:12px}
+.cb pre{margin:0;padding:14px 92px 14px 16px;overflow-x:auto;font:14px/1.7 Consolas,Menlo,monospace;color:#d6e4ff}
+.cb pre .p{color:var(--ok);user-select:none}
+.cb button{position:absolute;top:8px;right:8px;font:600 13px system-ui;color:#fff;border:0;border-radius:9px;padding:7px 12px;cursor:pointer;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.cb button.ok{background:var(--ok);color:#052e1f}
+.cb button:focus-visible,.chk input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.note{border-left:4px solid var(--warn);background:rgba(251,191,36,.08);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:15px}
+.note.ok{border-color:var(--ok);background:rgba(52,211,153,.08)}
+.fix{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.fix b.e{display:inline-block;background:rgba(248,113,113,.14);color:var(--bad);border-radius:6px;padding:1px 8px;font:600 14px Consolas,Menlo,monospace;margin-bottom:4px}
+.fix p{margin:4px 0 0;color:var(--mut)}
+.fix .cb{margin-top:8px}
+.reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;margin-top:4px}
+@media (max-width:560px){.body{margin-left:0}.chk span{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SaveTube on <em>Mac</em></h1>
+  <p class="sub">Run the downloader on your own Mac using Terminal. It works only while the Terminal window is open.</p>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="pc" id="pc">0 of 9 steps done</div>
+  <button class="reset" id="reset" type="button">Reset checkmarks</button>
+
+  <h2>One-time setup</h2>
+  <div class="step" data-s>
+    <div class="hd"><span class="n">1</span><h3>Open Terminal</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <p>Press <b>Cmd + Space</b>, type <code class="i">Terminal</code>, and press <b>Enter</b>.</p>
+    </div>
+  </div>
+  <div class="step" data-s>
+    <div class="hd"><span class="n">2</span><h3>Install Homebrew</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <p>First check whether you already have it:</p>
+      <div class="cb"><pre><span class="p">$ </span>brew --version</pre><button type="button">Copy</button></div>
+      <div class="note ok">If it prints a version number, <b>skip to step 3</b>.</div>
+      <p>If you get <code class="i">command not found</code>, go to <b>brew.sh</b>, copy the install command from the top of the page, and paste it into Terminal. Follow its prompts and enter your Mac password when asked (nothing shows while you type).</p>
+      <div class="note"><mark>At the end, run the "Next steps" lines</mark> that the installer prints, then open a new Terminal window.</div>
+    </div>
+  </div>
+  <div class="step" data-s>
+    <div class="hd"><span class="n">3</span><h3>Install Python and ffmpeg</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <p>ffmpeg is needed for MP3 and HD video. This takes a few minutes:</p>
+      <div class="cb"><pre><span class="p">$ </span>brew install python ffmpeg</pre><button type="button">Copy</button></div>
+    </div>
+  </div>
+  <div class="step" data-s>
+    <div class="hd"><span class="n">4</span><h3>Put the files in a folder</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <p>In Finder, make a folder <code class="i">savetube-server</code> inside <b>Documents</b>. Put these two files in it:</p>
+      <ul><li><code class="i">app.py</code></li><li><code class="i">requirements.txt</code></li></ul>
+      <p>To check, paste:</p>
+      <div class="cb"><pre><span class="p">$ </span>ls ~/Documents/savetube-server</pre><button type="button">Copy</button></div>
+      <div class="note">If a file is named <code class="i">app (1).py</code>, rename it to exactly <code class="i">app.py</code>.</div>
+    </div>
+  </div>
+  <div class="step" data-s>
+    <div class="hd"><span class="n">5</span><h3>Install the packages</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <p>Paste all four lines together. They use a private environment, because macOS often refuses a plain <code class="i">pip3 install</code>:</p>
+      <div class="cb"><pre><span class="p">$ </span>cd ~/Documents/savetube-server
+<span class="p">$ </span>python3 -m venv .venv
+<span class="p">$ </span>source .venv/bin/activate
+<span class="p">$ </span>pip3 install -r requirements.txt</pre><button type="button" data-raw="cd ~/Documents/savetube-server&#10;python3 -m venv .venv&#10;source .venv/bin/activate&#10;pip3 install -r requirements.txt">Copy</button></div>
+      <div class="note ok">Your prompt will start with <b>(.venv)</b>. Wait until it finishes with no red <b>ERROR</b> lines.</div>
+    </div>
+  </div>
+
+  <h2>Every time you want to use SaveTube</h2>
+
+  <div class="step" data-s>
+    <div class="hd"><span class="n">6</span><h3>Start the server</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <div class="cb"><pre><span class="p">$ </span>cd ~/Documents/savetube-server
+<span class="p">$ </span>source .venv/bin/activate
+<span class="p">$ </span>python3 app.py</pre><button type="button" data-raw="cd ~/Documents/savetube-server&#10;source .venv/bin/activate&#10;python3 app.py">Copy</button></div>
+      <p>Wait for the line <code class="i">Running on http://127.0.0.1:8000</code>.</p>
+      <div class="note"><mark>Keep this window open.</mark> Closing it stops the server.</div>
+    </div>
+  </div>
+  <div class="step" data-s>
+    <div class="hd"><span class="n">7</span><h3>Connect Kefi Media Hub</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <ol>
+        <li>Open Kefi Media Hub and go to <b>SaveTube</b>.</li>
+        <li>Click <b>Downloader server settings</b>.</li>
+        <li>Paste this address:</li>
+      </ol>
+      <div class="cb"><pre>http://localhost:8000</pre><button type="button">Copy</button></div>
+      <ol start="4"><li>Press <b>Save &amp; test</b>. It should say <b>Connected</b>.</li></ol>
+      <div class="note ok">You only need this step once. The page remembers the address.</div>
+    </div>
+  </div>
+  <div class="step" data-s>
+    <div class="hd"><span class="n">8</span><h3>Download a video</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <ol>
+        <li>Paste your link and press <b>Download</b>.</li>
+        <li>In the table, pick a quality and press <b>Download</b> on that row.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="step" data-s>
+    <div class="hd"><span class="n">9</span><h3>Stop the server when finished</h3><label class="chk"><input type="checkbox"><span>Done</span></label></div>
+    <div class="body">
+      <p>Close the Terminal window, or click it and press <b>Control + C</b>.</p>
+    </div>
+  </div>
+
+  <h2>If something goes wrong</h2>
+
+  <div class="fix"><b class="e">command not found: brew</b><p>Run the "Next steps" lines the Homebrew installer printed, then open a new Terminal window.</p></div>
+  <div class="fix"><b class="e">No such file or directory (on cd)</b><p>The folder isn't where you think. Type <code class="i">cd </code> (with a space), then drag the folder from Finder into Terminal and press Enter.</p></div>
+  <div class="fix"><b class="e">ffmpeg not found (MP3 or HD fails)</b><p>Install it, then open a new Terminal window:</p><div class="cb"><pre><span class="p">$ </span>brew install ffmpeg</pre><button type="button">Copy</button></div></div>
+  <div class="fix"><b class="e">Save &amp; test cannot reach the server</b><p>Check that the Terminal window is still open. Use Chrome or Edge, since Safari may block <code class="i">localhost</code>.</p></div>
+  <div class="fix"><b class="e">Downloads stop working after some weeks</b><p>Sites change often. Update the downloader:</p><div class="cb"><pre><span class="p">$ </span>cd ~/Documents/savetube-server
+<span class="p">$ </span>source .venv/bin/activate
+<span class="p">$ </span>pip3 install -U yt-dlp</pre><button type="button" data-raw="cd ~/Documents/savetube-server&#10;source .venv/bin/activate&#10;pip3 install -U yt-dlp">Copy</button></div></div>
+
+  <div class="note" style="margin-top:24px">The page only reaches <code class="i">localhost</code> on the same Mac that runs the server. Phones and other computers need the online option.</div>
+</div>
+
+<script>
+(function(){
+  var KEY='kefi-st-mac-steps';
+  var steps=[].slice.call(document.querySelectorAll('[data-s]'));
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(steps.map(function(s){return s.querySelector('input').checked})))}catch(e){}}
+  function upd(){
+    var n=0;steps.forEach(function(s){var c=s.querySelector('input').checked;s.classList.toggle('done',c);if(c)n++});
+    document.getElementById('bar').style.width=(n/steps.length*100)+'%';
+    document.getElementById('pc').textContent=n+' of '+steps.length+' steps done';
+  }
+  var st=load();
+  steps.forEach(function(s,i){var c=s.querySelector('input');c.checked=!!st[i];c.addEventListener('change',function(){save();upd()})});
+  document.getElementById('reset').onclick=function(){steps.forEach(function(s){s.querySelector('input').checked=false});save();upd()};
+  upd();
+
+  function text(b){
+    if(b.dataset.raw)return b.dataset.raw;
+    var pre=b.parentNode.querySelector('pre').cloneNode(true);
+    [].forEach.call(pre.querySelectorAll('.p'),function(p){p.remove()});
+    return pre.textContent.trim();
+  }
+  function fallback(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+  [].forEach.call(document.querySelectorAll('.cb button'),function(b){
+    b.addEventListener('click',function(){
+      var t=text(b);
+      function ok(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1600)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok()})}
+      else{fallback(t);ok()}
+    });
+  });
+})();
+</script>
+</body>
+</html>

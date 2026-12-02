@@ -1,0 +1,15 @@
+# SaveTube server
+
+The web page cannot download videos by itself. It needs this small server.
+
+## Host it free (Render)
+1. Put this `savetube-server` folder in a GitHub repository.
+2. On render.com: New > Web Service > pick the repo > Runtime **Docker** > Create.
+3. When it is live, copy the address (e.g. https://kefi-savetube.onrender.com).
+4. Open Kefi Media Hub > SaveTube > **Downloader server settings**, paste the address, **Save & test**.
+   To make it permanent for everyone, put it in `www/cloud-config.js` as `window.KEFI_SAVETUBE_API='https://...'`.
+
+## Run on your own computer
+Needs Python 3.10+ and ffmpeg: `pip install -r requirements.txt` then `python app.py` (address: http://localhost:8000, works only on that computer).
+
+Keep yt-dlp updated (`pip install -U yt-dlp`) because sites change often.

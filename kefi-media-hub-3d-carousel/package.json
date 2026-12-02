@@ -1,0 +1,31 @@
+{
+  "name": "kefi-media-hub",
+  "productName": "Kefi Media Hub",
+  "version": "1.0.0",
+  "description": "Kefi Marketing – Media Hub (offline app)",
+  "author": "Kefi Marketing",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "android": "cap add android && cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.kefimarketing.mediahub",
+    "productName": "Kefi Media Hub",
+    "files": ["main.js", "www/**/*"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "mac": { "category": "public.app-category.productivity", "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }] },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false }
+  }
+}

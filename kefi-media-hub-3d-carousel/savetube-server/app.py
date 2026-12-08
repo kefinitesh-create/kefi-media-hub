@@ -13,10 +13,28 @@ import yt_dlp
 app = Flask(__name__)
 CORS(app, expose_headers=["Content-Disposition"])
 
-OPTS = {"quiet": True, "no_warnings": True, "noplaylist": True, "socket_timeout": 30}
+OPTS = {"quiet": True, "no_warnings": True, "noplaylist": True, "socket_timeout": 30, "concurrent_fragment_downloads": 4}
 if os.environ.get("YTDLP_COOKIES"):
     OPTS["cookiefile"] = os.environ["YTDLP_COOKIES"]
-LIMIT = threading.Semaphore(int(os.environ.get("MAX_JOBS", "2")))
+
+
+class _Unlimited:
+    """No cap: every request is served at once, so 'Server is busy' can never happen."""
+    def acquire(self, blocking=True):
+        return True
+
+    def release(self):
+        pass
+
+
+# MAX_JOBS=0 (the default) means unlimited. Set e.g. MAX_JOBS=6 only to protect a small cloud server.
+_n = int(os.environ.get("MAX_JOBS", "0") or 0)
+LIMIT = threading.Semaphore(_n) if _n > 0 else _Unlimited()
+
+# remove leftovers from downloads that were interrupted before
+for _d in os.listdir(tempfile.gettempdir()):
+    if _d.startswith("st_"):
+        shutil.rmtree(os.path.join(tempfile.gettempdir(), _d), ignore_errors=True)
 
 
 def clean_url(u):
@@ -83,4 +101,4 @@ def download():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))
+    app.run(host=os.environ.get("HOST", "0.0.0.0"), port=int(os.environ.get("PORT", "8000")), threaded=True)

@@ -12,4 +12,6 @@ The web page cannot download videos by itself. It needs this small server.
 ## Run on your own computer
 Needs Python 3.10+ and ffmpeg: `pip install -r requirements.txt` then `python app.py` (address: http://localhost:8000, works only on that computer).
 
+Downloads are unlimited: there is no job cap, so "Server is busy" never appears. (Optional: set env MAX_JOBS=6 to cap a very small server.)
+
 Keep yt-dlp updated (`pip install -U yt-dlp`) because sites change often.

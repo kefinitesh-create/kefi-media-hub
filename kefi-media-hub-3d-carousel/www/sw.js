@@ -1,10 +1,10 @@
 /* Kefi Media Hub – offline service worker. Keep this file next to the HTML file. */
-var C='kefi-hub-sw-v21';
+var C='kefi-hub-sw-v22';
 var PATH=decodeURIComponent((new URL(self.location.href).searchParams.get('p'))||'./');
 self.addEventListener('install',function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(C).then(function(c){
-    return Promise.all(['./',PATH,'manifest.webmanifest','cloud-config.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/jump-cs.png','logos/nxtestate.png','logos/alpha.png','logos/independent.svg','guides/savetube-windows.html','guides/savetube-mac.html'].map(function(u){return c.add(u).catch(function(){})}));
+    return Promise.all(['./',PATH,'manifest.webmanifest','cloud-config.js','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/jump-cs.png','logos/nxtestate.png','logos/alpha.png','logos/independent.svg'].map(function(u){return c.add(u).catch(function(){})}));
   }));
 });
 self.addEventListener('activate',function(e){

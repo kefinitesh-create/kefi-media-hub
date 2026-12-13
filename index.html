@@ -677,19 +677,6 @@ span.amt{cursor:default}
 .st-plat button{cursor:pointer}.st-plat .sx{padding:0;border:0;background:none;color:var(--faint);font-size:12px;line-height:1}.st-plat .sx:hover{color:#ff6b6b}
 .st-plat form{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:4px}.st-plat form input{flex:1 1 180px;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:9px 14px;outline:0}
 .st-plat form button{color:#fff;border:0;border-radius:12px;font-weight:600;background:linear-gradient(135deg,var(--a1),var(--a3))}
-.st-mode{display:inline-flex;gap:4px;padding:4px;margin:10px 18px 4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.st-mode button{cursor:pointer;border:0;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;background:none;color:var(--mut);transition:background .2s,color .2s}
-.st-mode button.on{background:linear-gradient(135deg,var(--a1),var(--a3));color:#fff}
-.st-mode button:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
-.st-idp{margin:6px 18px 6px;padding:14px;border-radius:20px;border:1px solid var(--line);background:var(--glass)}
-.st-idp[hidden]{display:none}
-.st-idrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.st-idrow label{font-size:13px;font-weight:600;color:var(--mut)}
-.st-idrow select,.st-idrow input{flex:1 1 200px;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 14px;outline:0}
-.st-idrow select{flex:0 1 240px}.st-idrow select option{color:#111}
-.st-idrow select:focus,.st-idrow input:focus{border-color:var(--a1)}
-.st-idrow input[hidden]{display:none}
-.st-idp small{display:block;margin-top:10px;font-size:12px;color:var(--faint)}
 .st-stk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:4px 18px 8px;font-size:14px;color:var(--mut);cursor:pointer}.st-stk small{width:100%;color:var(--faint);font-size:12px}
 .st-aid{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 6px 6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;color:var(--mut)}.st-aid b{color:var(--ink);font-weight:600;letter-spacing:.02em}
 .st-aid button{cursor:pointer;font:inherit;font-size:12px;font-weight:600;color:var(--ink);padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08)}
@@ -918,7 +905,7 @@ span.amt{cursor:default}
     <div class="eyebrow rv">SaveTube</div>
     <h2 class="rv d1">Paste a link. <em>Save the video.</em></h2>
     <div class="st-top rv d2">
-      <p class="st-sub">Download videos or audio from YouTube, Instagram, Facebook and more. Choose MP4 in HD or MP3.</p>
+      <p class="st-sub">Download videos or audio from YouTube, Instagram, Facebook, Pond5 and more. Choose MP4 in HD or MP3.</p>
       <div class="st-guides"><small>Install guide</small><div class="st-gb"><button type="button" data-guide="windows"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7H3zM11.5 4.3 21 3v8.4h-9.5zM3 12.6h7.5v7L3 18.5zM11.5 12.6H21V21l-9.5-1.3z"/></svg>Windows</button><button type="button" data-guide="mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac</button></div></div>
     </div>
     <div class="st-shell rv d3">
@@ -927,30 +914,6 @@ span.amt{cursor:default}
         <button type="button" class="st-go" id="st-go">Download</button>
       </div>
       <div class="st-msg" id="st-msg" role="status"></div>
-      <div class="st-mode" role="tablist" aria-label="Download method">
-        <button type="button" role="tab" id="st-m-link" data-m="link" class="on" aria-selected="true">Paste link</button>
-        <button type="button" role="tab" id="st-m-id" data-m="id" aria-selected="false">Asset ID</button>
-      </div>
-      <div class="st-idp" id="st-idp" hidden>
-        <div class="st-idrow">
-          <label for="st-site">Website</label>
-          <select id="st-site" aria-label="Website the asset is on">
-            <option value="storyblocks.com">Storyblocks</option>
-            <option value="elements.envato.com">Envato Elements</option>
-            <option value="videohive.net">VideoHive</option>
-            <option value="audiojungle.net">AudioJungle</option>
-            <option value="pond5.com">Pond5</option>
-            <option value="motionarray.com">Motion Array</option>
-            <option value="pexels.com">Pexels</option>
-            <option value="pixabay.com">Pixabay</option>
-            <option value="freesound.org">Freesound</option>
-            <option value="mixkit.co">Mixkit</option>
-            <option value="__other">Other website…</option>
-          </select>
-          <input id="st-site2" type="text" inputmode="url" placeholder="Paste the website, e.g. example.com" aria-label="Website address" autocomplete="off" hidden>
-        </div>
-        <small id="st-idhint">Type the asset ID in the box above (numbers or letters, like SBA-300462931 or 113845183), choose the website it is on, then press Download. SaveTube searches that website for the ID and saves the preview with its ID in the file name.</small>
-      </div>
       <div class="st-srv"><button type="button" id="st-srvb" aria-expanded="false">Downloader server settings</button>
         <form id="st-srvf" hidden><input id="st-srvi" type="url" placeholder="https://your-downloader.onrender.com" aria-label="Downloader server address" autocomplete="off"><button type="submit">Save &amp; test</button><small>Paste the address of your hosted SaveTube server (the app.py in the server folder). It is saved on this device.</small></form>
       </div>
@@ -2460,52 +2423,27 @@ applySaved('image');sync();resetHist();
   function api(){var v='';try{v=localStorage.getItem(KEY)||''}catch(e){}return (v||(window.KEFI_SAVETUBE_API||'')).replace(/\/+$/,'')}
   function msg(t,e){var m=$('st-msg');m.textContent=t;m.className='st-msg'+(e?' err':'')}
   function dur(s){return s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):''}
-  var LIST=[],BUSY=0,MODE='link',MK='kefi_savetube_mode',SK2='kefi_savetube_site',SAVED={link:'',id:''};
+  var LIST=[],BUSY=0;
   var DL='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download';
   var ICA='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
   var ICV='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>';
   function sameUrl(a,b){return a.replace(/\/+$/,'')===b.replace(/\/+$/,'')}
-  function site(){var v=$('st-site').value;return v==='__other'?$('st-site2').value.trim():v}
-  function setMode(m,quiet){
-    SAVED[MODE]=$('st-url').value;MODE=m;var id=m==='id';
-    [].forEach.call(document.querySelectorAll('.st-mode button'),function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-    $('st-idp').hidden=!id;
-    $('st-url').value=SAVED[m]||'';
-    $('st-url').placeholder=id?'Enter asset ID, e.g. SBA-300462931 or 113845183':'Paste a video link';
-    $('st-url').setAttribute('aria-label',id?'Asset ID':'Video link');
-    $('st-url').inputMode=id?'text':'url';
-    if(!quiet){msg('');$('st-url').focus()}
-    try{localStorage.setItem(MK,m)}catch(e){}
-  }
-  function otherToggle(){var o=$('st-site').value==='__other';$('st-site2').hidden=!o;if(o)$('st-site2').focus();try{localStorage.setItem(SK2,$('st-site').value)}catch(e){}}
   async function info(){
-    var byId=MODE==='id',url='',aid='',web='';
-    if(byId){
-      aid=$('st-url').value.trim().replace(/\s+/g,'');web=site();
-      if(!aid){msg('Enter the asset ID first.',1);return}
-      if(!web){msg('Paste the website the asset is on.',1);$('st-site2').focus();return}
-    }else{
-      var m0=$('st-url').value.match(/https?:\/\/[^\s<>"']+/i);url=m0?m0[0].replace(/[.,;)\]]+$/,''):$('st-url').value.trim();
-      if(!url){msg('Paste a link first.',1);return}
-    }
+    var m0=$('st-url').value.match(/https?:\/\/[^\s<>"']+/i),url=m0?m0[0].replace(/[.,;)\]]+$/,''):$('st-url').value.trim();
+    if(!url){msg('Paste a link first.',1);return}
     if(!api()){msg('SaveTube is not connected yet. Add your downloader server address below.',1);srv(true);return}
-    var dup=!byId&&LIST.find(function(x){return sameUrl(x.url,url)});
+    var dup=LIST.find(function(x){return sameUrl(x.url,url)});
     if(dup){LIST.splice(LIST.indexOf(dup),1);LIST.unshift(dup);render(dup);$('st-url').value='';msg('That link is already in your list. Moved to the top.');return}
-    $('st-go').disabled=true;msg(byId?'Searching the website for this asset ID…':'Reading link…');
+    $('st-go').disabled=true;msg('Reading link…');
     try{
-      var r=await fetch(api()+'/api/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(byId?{by_id:true,site:web,asset_id:aid}:{url:url,stock:false})});
+      var r=await fetch(api()+'/api/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url,stock:false})});
       var d=await r.json();if(!r.ok)throw new Error(d.error);
-      if(byId){
-        url=d.url||url;
-        var dup2=LIST.find(function(x){return sameUrl(x.url,url)});
-        if(dup2){LIST.splice(LIST.indexOf(dup2),1);LIST.unshift(dup2);render(dup2);$('st-url').value='';msg('That asset is already in your list. Moved to the top.');$('st-go').disabled=false;return}
-      }
       var it={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),url:url,title:d.title||'Untitled',thumb:d.thumbnail||'',
         sub:[d.site,d.uploader,dur(d.duration)].filter(Boolean).join(' • '),h:(d.heights&&d.heights.length?d.heights:[0]),tab:d.kind==='video'?'video':'audio',stock:!!d.stock,aid:d.asset_id||'',kind:d.kind||'',ext:d.ext||''};
       LIST.unshift(it);render(it);
       $('st-url').value='';$('st-url').focus();
-      msg(byId?'Found. Enter another asset ID to add more. Your list stays until you refresh or close this page.':'Added. Paste another link to add more. Your list stays until you refresh or close this page.');
-    }catch(e){var em=e.message||'';if(byId&&/valid link starting with http/i.test(em))em='Your downloader server is still the old version, so it cannot read asset IDs. Update it: run INSTALL-WINDOWS.bat (or INSTALL-MAC.command) from the new install guide zip, or redeploy the new app.py on your hosted server.';msg(em==='Failed to fetch'?'Cannot reach the downloader server. Try again in a moment.':(em||'Something went wrong.'),1)}
+      msg('Added. Paste another link to add more. Your list stays until you refresh or close this page.');
+    }catch(e){var em=e.message||'';msg(em==='Failed to fetch'?'Cannot reach the downloader server. Try again in a moment.':(em||'Something went wrong.'),1)}
     $('st-go').disabled=false;
   }
   function render(fresh){
@@ -2522,7 +2460,7 @@ applySaved('image');sync();resetHist();
       '<div class="st-tbl"><table><thead><tr><th>File type</th><th>Format</th><th>Action</th></tr></thead><tbody></tbody></table></div>';
     var img=w.querySelector('img');if(it.thumb)img.src=it.thumb;else img.style.visibility='hidden';
     w.querySelector('h3').textContent=it.title;w.querySelector('small').textContent=it.sub;
-    w.querySelector('.st-x').onclick=function(){LIST.splice(LIST.indexOf(it),1);render();msg(LIST.length?'Removed.':'List cleared. Add a link or asset ID to start again.')};
+    w.querySelector('.st-x').onclick=function(){LIST.splice(LIST.indexOf(it),1);render();msg(LIST.length?'Removed.':'List cleared. Add a link to start again.')};
     if(it.stock){var ai=w.querySelector('.st-aid b'),cb=w.querySelector('.st-aid button');ai.textContent=it.aid||'not shown on this page';if(!it.aid)cb.hidden=true;
       cb.onclick=function(){try{navigator.clipboard.writeText(it.aid);cb.textContent='Copied'}catch(e){}};}
     else w.querySelector('.st-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){it.tab=b.dataset.t;fill(w,it)}});
@@ -2576,7 +2514,7 @@ applySaved('image');sync();resetHist();
   }
   $('st-all-a').onclick=function(){bulk('audio')};
   $('st-all-v').onclick=function(){bulk('video')};
-  $('st-clear').onclick=function(){LIST=[];render();msg('List cleared. Add a link or asset ID to start again.')};
+  $('st-clear').onclick=function(){LIST=[];render();msg('List cleared. Add a link to start again.')};
   function srv(o){var f=$('st-srvf');f.hidden=!o;$('st-srvb').setAttribute('aria-expanded',o);if(o){$('st-srvi').value=api();$('st-srvi').focus()}}
   $('st-srvb').onclick=function(){srv($('st-srvf').hidden)};
   $('st-srvf').onsubmit=async function(e){
@@ -2592,10 +2530,6 @@ applySaved('image');sync();resetHist();
       msg('Connected. Paste a link and press Download.');srv(false);
     }catch(x){msg('Could not reach that server. Check the address and that it is running.',1)}
   };
-  [].forEach.call(document.querySelectorAll('.st-mode button'),function(b){b.onclick=function(){if(b.dataset.m!==MODE)setMode(b.dataset.m)}});
-  $('st-site').onchange=otherToggle;
-  $('st-site2').addEventListener('keydown',function(e){if(e.key==='Enter')info()});
-  try{var sv=localStorage.getItem(SK2);if(sv&&[].some.call($('st-site').options,function(o){return o.value===sv}))$('st-site').value=sv;otherToggle();if(localStorage.getItem(MK)==='id')setMode('id',1)}catch(e){}
   $('st-go').onclick=info;
   $('st-url').addEventListener('keydown',function(e){if(e.key==='Enter')info()});
 })();

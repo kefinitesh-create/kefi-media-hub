@@ -1,4 +1,6 @@
 flask
 flask-cors
-yt-dlp
+requests
+yt-dlp[default]
+deno
 gunicorn

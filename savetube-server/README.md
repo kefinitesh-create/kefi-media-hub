@@ -12,4 +12,10 @@ The web page cannot download videos by itself. It needs this small server.
 ## Run on your own computer
 Needs Python 3.10+ and ffmpeg: `pip install -r requirements.txt` then `python app.py` (address: http://localhost:8000, works only on that computer).
 
+Downloads are unlimited: there is no job cap, so "Server is busy" never appears. (Optional: set env MAX_JOBS=6 to cap a very small server.)
+
 Keep yt-dlp updated (`pip install -U yt-dlp`) because sites change often.
+
+
+## Asset ID mode
+`POST /api/info` with `{"by_id":true,"site":"storyblocks.com","asset_id":"..."}` finds the asset page on that website and returns its details plus the resolved page `url`, which the page then passes to `/api/download?mode=asset`. Known sites are listed in `SITE_PAGES` in `app.py`; for any other site, paste an address containing `{id}` (for example `example.com/item/{id}`).

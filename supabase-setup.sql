@@ -275,3 +275,29 @@ end $$;
 revoke all on function kefi_me(), kefi_list_access(), kefi_request_access(text,text), kefi_my_request(), kefi_list_requests(), kefi_approve(text,boolean), kefi_reject(text) from public, anon, authenticated;
 grant execute on function kefi_me(), kefi_list_access(), kefi_request_access(text,text), kefi_my_request(), kefi_list_requests(), kefi_approve(text,boolean), kefi_reject(text) to authenticated;
 grant execute on function kefi_name_free(text,text), kefi_is_member() to anon, authenticated;
+
+
+-- =====================================================================================
+-- ===== SaveTube website list (the chips under the downloader): everyone can see, ONLY kefinitesh@gmail.com can add or delete =====
+-- =====================================================================================
+create table if not exists kefi_sites(
+  id text primary key,
+  name text not null check (char_length(name) between 1 and 40),
+  url text not null check (url ~* '^https?://[^ ]+$'),
+  sort int not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table kefi_sites enable row level security;
+drop policy if exists "kefi sites read"   on kefi_sites;
+drop policy if exists "kefi sites add"    on kefi_sites;
+drop policy if exists "kefi sites change" on kefi_sites;
+drop policy if exists "kefi sites remove" on kefi_sites;
+create policy "kefi sites read"   on kefi_sites for select to anon, authenticated using (true);
+create policy "kefi sites add"    on kefi_sites for insert to authenticated with check (kefi_is_admin());
+create policy "kefi sites change" on kefi_sites for update to authenticated using (kefi_is_admin()) with check (kefi_is_admin());
+create policy "kefi sites remove" on kefi_sites for delete to authenticated using (kefi_is_admin());
+insert into kefi_sites(id,name,url,sort) values
+ ('d0','YouTube','https://www.youtube.com',1),('d1','Instagram','https://www.instagram.com',2),('d2','Facebook','https://www.facebook.com',3),
+ ('d3','TikTok','https://www.tiktok.com',4),('d4','Reddit','https://www.reddit.com',5),('d5','Pinterest','https://www.pinterest.com',6),
+ ('d6','Threads','https://www.threads.net',7),('d7','Dailymotion','https://www.dailymotion.com',8)
+on conflict (id) do nothing;

@@ -4,4 +4,4 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
-CMD gunicorn -b 0.0.0.0:${PORT:-8000} -w 1 --threads 4 --timeout 600 app:app
+CMD gunicorn -b 0.0.0.0:${PORT:-8000} -w 1 --threads 64 --timeout 900 app:app

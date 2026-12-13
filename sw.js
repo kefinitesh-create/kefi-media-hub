@@ -1,5 +1,5 @@
 /* Kefi Media Hub – offline service worker. Keep this file next to the HTML file. */
-var C='kefi-hub-sw-v27';
+var C='kefi-hub-sw-v31';
 var PATH=decodeURIComponent((new URL(self.location.href).searchParams.get('p'))||'./');
 self.addEventListener('install',function(e){
   self.skipWaiting();
@@ -17,7 +17,12 @@ self.addEventListener('fetch',function(e){
   if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;
   e.respondWith((async function(){
     var c=await caches.open(C);
-    var hit=await c.match(r,{ignoreSearch:r.mode==='navigate'});
+    if(r.mode==='navigate'){ /* page loads: network first so a new upload shows straight away; saved copy only when offline */
+      try{var n=await fetch(r);if(n&&n.ok){c.put(r,n.clone());return n}}catch(err){}
+      var f0=(await c.match(r,{ignoreSearch:true}))||(await c.match(PATH))||(await c.match('./'));
+      return f0||new Response('Offline',{status:503});
+    }
+    var hit=await c.match(r,{ignoreSearch:false});
     var net=fetch(r).then(function(x){if(x&&x.ok)c.put(r,x.clone());return x}).catch(function(){return null});
     if(hit){e.waitUntil(net);return hit}
     var x=await net;if(x)return x;

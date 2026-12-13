@@ -752,6 +752,12 @@ span.amt{cursor:default}
 .gd-dl{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:15px;font-weight:700;color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 10px 30px -10px var(--a1);transition:transform .2s}
 .gd-dl:hover{transform:translateY(-1px)}.gd-dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .gd-dl svg{width:18px;height:18px}
+.gd-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.gd-up{display:inline-flex;flex-wrap:wrap;gap:8px}.gd-up[hidden]{display:none}
+.gd-ub{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:var(--ink);padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);transition:background .2s,transform .2s}
+.gd-ub:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}.gd-ub:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.gd-ub[hidden]{display:none}.gd-dl.off{opacity:.45;filter:grayscale(.5);cursor:not-allowed;pointer-events:auto}.gd-dl.off:hover{transform:none}.gd-ub.busy{opacity:.55;pointer-events:none}
+.gd-rm{font-weight:500;color:var(--mut);background:none}.gd-rm:hover{background:rgba(255,69,58,.45);color:var(--ink)}
 .gd-meta{display:block;margin:8px 2px 0;font-size:12px;color:var(--faint)}
 .gd-p h4{margin:26px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--a1)}
 .gd-ol{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -996,7 +1002,7 @@ span.amt{cursor:default}
       <section class="gd-p" data-panel="windows" role="tabpanel">
         <h3>SaveTube on Windows</h3>
         <p class="gd-lead">Install a small helper once and SaveTube downloads become unlimited, with no &ldquo;Server is busy&rdquo;. It needs no admin password, no CMD and no Terminal, and it starts silently every time you log in.</p>
-        <a class="gd-dl" href="downloads/SaveTube-Windows.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download SaveTube-Windows.zip</a>
+        <div class="gd-act"><a class="gd-dl" href="downloads/SaveTube-Windows.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download SaveTube-Windows.zip</a><div class="gd-up" data-os="windows" hidden><label class="gd-ub" tabindex="0">Upload new version<input type="file" accept=".zip,application/zip" hidden></label><button type="button" class="gd-ub gd-rm" hidden>Delete file</button></div></div>
         <small class="gd-meta">Small file (6 KB) &middot; one-time setup, about 2&ndash;5 minutes</small>
         <h4>How to use it</h4>
         <ol class="gd-ol"><li><b>Download</b> the file with the button above.</li><li><b>Right-click the zip &rarr; Extract All.</b> Don&rsquo;t run it from inside the zip.</li><li><b>Double-click</b> <code>INSTALL-WINDOWS.bat</code>. If Windows says &ldquo;protected your PC&rdquo;, click <b>More info &rarr; Run anyway</b>.</li><li><b>Wait until you see DONE</b> (internet needed during setup).</li><li>Come back here, open <b>Downloader server settings</b>, paste <code>http://localhost:8000</code> and press <b>Save &amp; test</b>. Only needed once.</li><li><b>Paste a video link and press Download.</b> Choose MP4 (HD) or MP3.</li></ol>
@@ -1005,7 +1011,7 @@ span.amt{cursor:default}
       <section class="gd-p" data-panel="mac" role="tabpanel">
         <h3>SaveTube on Mac</h3>
         <p class="gd-lead">Install a small helper once and SaveTube downloads become unlimited, with no &ldquo;Server is busy&rdquo;. It needs no admin password and no Terminal typing, and it starts silently every time you log in.</p>
-        <a class="gd-dl" href="downloads/SaveTube-Mac.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download SaveTube-Mac.zip</a>
+        <div class="gd-act"><a class="gd-dl" href="downloads/SaveTube-Mac.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download SaveTube-Mac.zip</a><div class="gd-up" data-os="mac" hidden><label class="gd-ub" tabindex="0">Upload new version<input type="file" accept=".zip,application/zip" hidden></label><button type="button" class="gd-ub gd-rm" hidden>Delete file</button></div></div>
         <small class="gd-meta">Small file (6 KB) &middot; one-time setup, about 2&ndash;5 minutes</small>
         <h4>How to use it</h4>
         <ol class="gd-ol"><li><b>Download</b> the file with the button above, then <b>double-click the zip</b> to unzip it.</li><li><b>Right-click</b> <code>INSTALL-MAC.command</code> &rarr; <b>Open</b> &rarr; <b>Open</b>. The right-click is needed only the first time because of macOS security.</li><li><b>Wait until you see DONE</b> (internet needed during setup), then close the window.</li><li>Come back here, open <b>Downloader server settings</b>, paste <code>http://localhost:8000</code> and press <b>Save &amp; test</b>. Only needed once.</li><li><b>Paste a video link and press Download.</b> Choose MP4 (HD) or MP3.</li></ol>
@@ -2642,7 +2648,69 @@ applySaved('image');sync();resetHist();
     g.querySelectorAll('.gd-p').forEach(function(p){p.classList.toggle('on',p.dataset.panel===k)});
     g.querySelector('.gd-body').scrollTop=0;
   }
-  function open(k,from){last=from||null;g.hidden=false;g.classList.add('show');document.body.style.overflow='hidden';show(k);document.getElementById('gd-x').focus()}
+
+  /* ---- the installers live in the cloud: upload puts the file there (replacing the old one), delete removes it ---- */
+  var FILES={windows:'SaveTube-Windows.zip',mac:'SaveTube-Mac.zip'},BASE={};
+  function fsz(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+  function pathOf(k){return 'savetube/'+FILES[k]}
+  function panel(k){return g.querySelector('.gd-p[data-panel="'+k+'"]')}
+  function edOK(){return !!(ON&&canEdit())}
+  /* state: 'file' (info given) | 'none' (nothing uploaded) | 'check' (asking the cloud) | 'builtin' (cloud off or unreachable) */
+  function paint(k,state,info){
+    var p=panel(k),a=p.querySelector('.gd-dl'),m=p.querySelector('.gd-meta'),up=p.querySelector('.gd-up'),rm=p.querySelector('.gd-rm'),lab=p.querySelector('label.gd-ub'),h=p.querySelector('.gd-hint'),ed=edOK();
+    if(!BASE[k])BASE[k]={href:a.getAttribute('href'),meta:m.innerHTML};
+    if(!h){m.insertAdjacentHTML('afterend','<small class="gd-meta gd-hint" hidden>Choose a .zip and it replaces the current file for everyone automatically.</small>');h=p.querySelector('.gd-hint')}
+    var off=state==='none'||state==='check';
+    a.classList.toggle('off',off);a.setAttribute('aria-disabled',off);
+    up.hidden=!ed||state==='check';rm.hidden=!(ed&&state==='file');h.hidden=!ed||state==='check';
+    lab.firstChild.nodeValue=state==='file'?'Upload new version':'Upload file';
+    if(state==='file'){var ts=Date.parse(info.updated_at||info.created_at||'')||Date.now();
+      a.href=pub(pathOf(k))+'?download='+encodeURIComponent(FILES[k])+'&v='+ts;a.setAttribute('download','');
+      m.textContent='Uploaded '+new Date(ts).toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' \u00b7 '+fsz((info.metadata&&info.metadata.size)||0)+' \u00b7 one-time setup, about 2\u20135 minutes'}
+    else if(state==='none'){a.removeAttribute('href');a.removeAttribute('download');
+      m.textContent=ed?'No file uploaded yet. Use Upload file to add it.':'This installer is not available yet. Ask an editor to upload it.'}
+    else if(state==='check'){a.removeAttribute('href');a.removeAttribute('download');m.textContent='Checking for the latest file\u2026'}
+    else{a.setAttribute('href',BASE[k].href);a.setAttribute('download','');m.innerHTML=BASE[k].meta}
+  }
+  function paintAll(state,list){Object.keys(FILES).forEach(function(k){
+    paint(k,state==='list'?(list.find(function(o){return o.name===FILES[k]})?'file':'none'):state,list&&list.find(function(o){return o.name===FILES[k]}))})}
+  /* resolves to the list of uploaded files, or null when the cloud could not be reached */
+  function refresh(){
+    if(!ON){paintAll('builtin');return Promise.resolve(null)}
+    return sb('/storage/v1/object/list/'+BKT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefix:'savetube',limit:20})})
+      .then(function(r){return r.json()}).then(function(list){list=Array.isArray(list)?list:[];paintAll('list',list);return list})
+      .catch(function(){paintAll('builtin');return null});
+  }
+  g.addEventListener('click',function(e){var a=e.target.closest('.gd-dl');if(a&&a.classList.contains('off')){e.preventDefault();toast(edOK()?'No file uploaded yet. Use Upload file.':'This installer is not available yet.')}});
+  Object.keys(FILES).forEach(function(k){
+    var p=panel(k),inp=p.querySelector('input[type=file]'),lab=p.querySelector('label.gd-ub'),rm=p.querySelector('.gd-rm');
+    lab.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+    lab.addEventListener('click',function(e){if(!needEdit()){e.preventDefault()}});
+    inp.addEventListener('change',function(){
+      var f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+      if(!/\.zip$/i.test(f.name)){toast('Choose a .zip file.');return}
+      if(f.size>50*1048576){toast('That file is too large (50 MB max).');return}
+      if(!needEdit())return;
+      var was=lab.firstChild.nodeValue;lab.classList.add('busy');lab.firstChild.nodeValue='Uploading\u2026';
+      upObj(pathOf(k),new Blob([f],{type:'application/zip'}))
+        .then(function(){toast('Done. The new file replaced the old one for everyone.');return refresh()})
+        .catch(function(x){toast(+x.message===401||+x.message===403?'Your account cannot upload. Ask for edit permission.':'Upload failed. Try again.')})
+        .then(function(){lab.classList.remove('busy');if(lab.firstChild.nodeValue==='Uploading\u2026')lab.firstChild.nodeValue=was});
+    });
+    rm.addEventListener('click',function(){
+      if(!needEdit())return;
+      if(!confirm('Delete '+FILES[k]+'? Nobody will be able to download it until a new file is uploaded.'))return;
+      rm.disabled=true;
+      sb('/storage/v1/object/'+BKT+'/'+pathOf(k),{method:'DELETE'})
+        .then(function(){return refresh()})
+        .then(function(list){
+          if(list&&list.some(function(o){return o.name===FILES[k]}))toast('The file is still there. Your account may not have permission to delete it.');
+          else toast('File deleted.')})
+        .catch(function(x){toast(+x.message===404?'There is no uploaded file to delete.':'Could not delete. Try again.');refresh()})
+        .then(function(){rm.disabled=false});
+    });
+  });
+  function open(k,from){if(ON)paintAll('check');refresh();last=from||null;g.hidden=false;g.classList.add('show');document.body.style.overflow='hidden';show(k);document.getElementById('gd-x').focus()}
   function close(){g.classList.remove('show');g.hidden=true;document.body.style.overflow='';if(last)last.focus()}
   document.querySelectorAll('.st-gb button').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.guide,b)})});
   g.querySelectorAll('.gd-tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.guide)})});

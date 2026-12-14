@@ -372,6 +372,12 @@ footer{width:min(1100px,calc(100% - 40px));margin:0 auto;padding:26px 0 calc(34p
 .inst .ib{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:22px;padding:22px;text-align:left}
 .inst .e2{font-size:28px}.inst .ib b{display:block;font-size:17px;margin:8px 0 4px}
 .inst .ib p{opacity:.65;font-size:14px;line-height:1.5;margin:0 0 16px}
+.app-meta{display:block;margin:12px 0 0;font-size:12.5px;opacity:.7;line-height:1.5}
+.app-adm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.18)}
+.app-adm[hidden],.app-meta[hidden]{display:none}
+.app-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.12)}
+.app-adm .gd-ub{padding:8px 14px;font-size:13px}
+
 #instnote{display:none;max-width:560px;margin:18px auto 0;font-size:14px;line-height:1.6;opacity:.85}#instnote.on{display:block}
 .xdt{display:block;font-size:11.5px;color:var(--faint);margin-top:2px}
 .wpn{position:absolute;top:14px;left:20px;right:150px;z-index:3;pointer-events:none;text-align:left;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(26px,3.6vw,46px);line-height:1.08;letter-spacing:-.02em;background:linear-gradient(100deg,#fff,#c9c6ff 60%,#8fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55));overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -934,7 +940,14 @@ span.amt{cursor:default}
     <h2 class="rv d1">Get the Kefi <em>desktop app.</em></h2>
     <div class="ic2 rv d2">
       <div class="ib"><div class="e2">💻</div><b>Desktop</b><p>Opens in its own window from your desktop, Dock or taskbar.</p><button class="pill" onclick="installApp('d')"><span>Add to desktop</span><i>↓</i></button></div>
-      <div class="ib"><div class="e2">🚀</div><b>Kefi app + buddy</b><p>Install the newest app. It replaces the old version and keeps your data.</p><button class="pill" id="getApp" onclick="getApp()"><span>Install new version</span><i>↓</i></button></div>
+      <div class="ib"><div class="e2">🚀</div><b>Kefi app + buddy</b><p>Install the newest app. It replaces the old version and keeps your data.</p><button class="pill" id="getApp" onclick="getApp()"><span>Install new version</span><i>↓</i></button>
+        <small class="app-meta" id="app-meta" hidden></small>
+        <div class="app-adm" id="app-adm" hidden>
+          <span class="app-tag">Admin only</span>
+          <label class="gd-ub" id="app-upl" tabindex="0"><span>Upload app (.exe)</span><input type="file" id="app-file" accept=".exe,application/vnd.microsoft.portable-executable,application/x-msdownload,application/octet-stream" hidden></label>
+          <button type="button" class="gd-ub" id="app-link">Use a link instead</button>
+          <button type="button" class="gd-ub" id="app-rm" hidden>Delete</button>
+        </div></div>
     </div>
     <p style="text-align:center;margin:16px 0 0;font-size:13px;opacity:.7">On a phone? <a href="#" onclick="installApp('m');return false" style="color:inherit;text-decoration:underline">Add to home screen</a></p>
     <p id="instnote" role="status"></p>
@@ -1815,7 +1828,7 @@ function applyRole(){
     if(a)a.textContent=!AU?'Sign in':ME?ME.username:'Signed in';
     b.title=!AU?'Sign in to edit':ME?(ME.is_admin?'Admin':ME.can_edit?'Editor':'View only'):'No access yet'}
   document.querySelectorAll('#sr-slots input[data-f]').forEach(function(i){i.readOnly=!canEdit()});
-  pmSync();if(window.stSitesDraw)stSitesDraw();
+  pmSync();if(window.stSitesDraw)stSitesDraw();if(window.appFileDraw)appFileDraw();
   var m=document.getElementById('am');if(m&&!m.hidden)drawAcct()}
 function emsg(x){return /fetch|network/i.test(x&&x.message||'')?'Could not reach the server. Check your connection.':(x&&x.message)||'Something went wrong.'}
 function rpc(n,a){return authTok().then(function(t){var h={apikey:CLOUD.key,'Content-Type':'application/json'};if(t)h.Authorization='Bearer '+t;
@@ -2090,9 +2103,9 @@ function getApp(){
   function say(t){n.innerHTML=t;n.classList.add('on')}
   if(/Android|iPhone|iPad|iPod/.test(ua)){say('The desktop app is for Windows and Mac computers. Open this page on your computer.');return}
   if(!repo&&/\.github\.io$/.test(location.hostname)){var r=location.pathname.split('/')[1];if(r)repo=location.hostname.split('.')[0]+'/'+r}
-  if(!repo){say('Download link not set yet. Admin: add your GitHub repo to KEFI_REPO in cloud-config.js.');return}
-  var base='https://github.com/'+repo+'/releases/latest',win=/Windows/.test(ua),a=document.createElement('a');
-  a.href=win?base+'/download/Kefi-Buddy-Setup.exe':base;a.rel='noopener';if(!win)a.target='_blank';
+  if(!repo&&!(window.kefiAppUrl&&/Windows/.test(ua))){say('Download link not set yet. Admin: upload the app in the Admin box below, or add your GitHub repo to KEFI_REPO in cloud-config.js.');return}
+  var base='https://github.com/'+(repo||'x/x')+'/releases/latest',win=/Windows/.test(ua),a=document.createElement('a');
+  var up=window.kefiAppUrl;a.href=win?(up?up.url:base+'/download/Kefi-Buddy-Setup.exe'):base;a.rel='noopener';if(!win)a.target='_blank';
   document.body.appendChild(a);a.click();a.remove();
   say(win?'Downloading the new Kefi app. Open <b>Kefi-Buddy-Setup.exe</b> when it finishes: it replaces the old version and keeps your data. If Windows warns, choose <b>More info → Run anyway</b>. If it says Kefi is still running, right-click the Kefi icon near the clock, choose <b>Quit Kefi</b>, then try again.'
    :'Opening the download page. Pick the <b>.dmg</b> for your Mac (Apple Silicon or Intel), open it and drag Kefi to Applications to replace the old version.');
@@ -2576,6 +2589,66 @@ applySaved('image');sync();resetHist();
     sb('/rest/v1/kefi_sites',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id:'w'+Date.now().toString(36),name:n,url:u,sort:L.length+1})})
       .then(function(){open=0;err='';toast('Added '+n);load();draw()}).catch(function(){err='Could not save. Only kefinitesh@gmail.com can add websites (and run the new SQL in Supabase once).';draw()})});
   window.stSitesDraw=draw;draw();load();
+})();
+
+/* ---- Desktop app file: ONLY kefinitesh@gmail.com uploads / replaces / deletes it; everyone can download it ---- */
+(function(){
+  var NAME='Kefi-Buddy-Setup.exe',PATH='apps/'+NAME,LINK='apps/link.json';
+  var meta=document.getElementById('app-meta'),adm=document.getElementById('app-adm'),inp=document.getElementById('app-file'),
+      lab=document.getElementById('app-upl'),lnk=document.getElementById('app-link'),rm=document.getElementById('app-rm');
+  if(!meta||!adm)return;
+  var cur=null;
+  function isAd(){return !!(ON&&ME&&ME.is_admin)}
+  function fsz(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+  function when(t){return new Date(t).toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})}
+  function paint(){
+    var ad=isAd();adm.hidden=!ad;rm.hidden=!(ad&&cur);
+    window.kefiAppUrl=cur?{url:cur.url}:null;
+    var d=document.getElementById('kbDl');if(d&&cur&&/Windows/.test(navigator.userAgent)){d.href=cur.url;d.removeAttribute('target')}
+    if(cur){meta.hidden=false;meta.textContent=(cur.kind==='file'?'Current file: '+NAME+' · '+fsz(cur.size)+' · uploaded '+when(cur.at):'Current download: external link · set '+when(cur.at))}
+    else{meta.hidden=!ad;meta.textContent=ad?'No app uploaded yet. Upload the .exe or paste a link.':''}
+  }
+  function load(){
+    if(!ON){paint();return}
+    /* 1) an uploaded file wins, 2) otherwise an admin-pasted link */
+    sb('/storage/v1/object/list/'+BKT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefix:'apps',limit:20})})
+      .then(function(r){return r.json()}).then(function(list){
+        list=Array.isArray(list)?list:[];
+        var f=list.find(function(o){return o.name===NAME});
+        if(f){var ts=Date.parse(f.updated_at||f.created_at||'')||Date.now();
+          cur={kind:'file',url:pub(PATH)+'?download='+encodeURIComponent(NAME)+'&v='+ts,size:(f.metadata&&f.metadata.size)||0,at:ts};return}
+        if(list.some(function(o){return o.name==='link.json'}))
+          return fetch(pub(LINK)+'?t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+            cur=j&&/^https:\/\/[^\s]+$/i.test(j.url||'')?{kind:'link',url:j.url,at:j.at||Date.now()}:null});
+        cur=null})
+      .catch(function(){}).then(paint)}
+  lab.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+  lab.addEventListener('click',function(e){if(!isAd()){e.preventDefault();toast('Only kefinitesh@gmail.com can upload the app.')}});
+  inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0];inp.value='';if(!f||!isAd())return;
+    if(!/\.exe$/i.test(f.name)){toast('Choose a .exe file.');return}
+    var span=lab.firstElementChild,was=span.textContent;lab.classList.add('busy');span.textContent='Uploading…';
+    /* uploading a real file replaces any pasted link */
+    upObj(PATH,new Blob([f],{type:'application/octet-stream'}))
+      .then(function(){return sb('/storage/v1/object/'+BKT+'/'+LINK,{method:'DELETE'}).catch(function(){})})
+      .then(function(){toast('Done. Everyone now downloads the new app.');return load()})
+      .catch(function(x){toast(+x.message===413?'File too big for your Supabase plan (free plan max 50 MB). Use "Use a link instead".':+x.message===401||+x.message===403?'Only kefinitesh@gmail.com can upload the app.':'Upload failed. Try again.')})
+      .then(function(){lab.classList.remove('busy');span.textContent=was})});
+  lnk.addEventListener('click',function(){
+    if(!isAd())return;
+    var u=prompt('Paste the direct https:// download link of the app (for example a GitHub Release or Google Drive direct link):','');
+    if(u===null)return;u=u.trim();
+    if(!/^https:\/\/[^\s]+\.[^\s]+$/i.test(u)){toast('Enter a full link starting with https://');return}
+    upObj(LINK,new Blob([JSON.stringify({url:u,at:Date.now()})],{type:'application/json'}))
+      .then(function(){return sb('/storage/v1/object/'+BKT+'/'+PATH,{method:'DELETE'}).catch(function(){})})
+      .then(function(){toast('Download link saved for everyone.');return load()})
+      .catch(function(){toast('Only kefinitesh@gmail.com can set the app link.')})});
+  rm.addEventListener('click',function(){
+    if(!isAd()||!confirm('Remove the app download? Nobody will be able to download it from here until you upload it again.'))return;
+    Promise.all([sb('/storage/v1/object/'+BKT+'/'+PATH,{method:'DELETE'}).catch(function(){}),sb('/storage/v1/object/'+BKT+'/'+LINK,{method:'DELETE'}).catch(function(){})])
+      .then(function(){cur=null;toast('App download removed.');return load()})});
+  window.appFileDraw=paint;paint();load();
+  window.addEventListener('load',paint);
 })();
 
 (function(){

@@ -1,0 +1,175 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kefi Buddy</title>
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab}
+body.wheel{cursor:default}
+#c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+
+/* ---- GTA-style radial wheel ---- */
+#ws{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transform:scale(.72);
+  transition:opacity .16s ease-in,transform .22s ease-in;font-family:system-ui,'Segoe UI',Arial,sans-serif;overflow:visible}
+body.wheel #ws{opacity:1;transform:scale(1);transition:opacity .2s ease-out,transform .42s cubic-bezier(.18,1.3,.35,1)}
+#ws .disc{fill:rgba(30,34,41,.6);stroke:none}
+#ws .core{fill:rgba(8,10,16,.38);stroke:rgba(255,255,255,.42);stroke-width:1.2}
+#ws .rim{fill:none;stroke:rgba(255,255,255,.62);stroke-width:1.6}
+body.wheel #ws .rim{animation:draw .7s cubic-bezier(.3,.7,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:0}}
+#ws .sep{stroke:rgba(255,255,255,.14);stroke-width:1}
+#ws .hl{fill:rgba(255,255,255,.13);opacity:0;transition:opacity .14s}
+#ws .it.on .hl{opacity:1}
+#ws .it .ico{color:rgba(255,255,255,.66);transition:color .12s,filter .12s}
+#ws .it.on .ico{color:#fff;filter:drop-shadow(0 0 6px rgba(120,190,255,.95))}
+#ws .pp{transform-box:fill-box;transform-origin:center;opacity:0}
+body.wheel #ws .pp{animation:pop .42s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*45ms + 90ms)}
+@keyframes pop{from{opacity:0;transform:scale(.15) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+#ws .ig{transform-box:fill-box;transform-origin:center;transition:transform .16s cubic-bezier(.2,1.8,.4,1)}
+#ws .it.on .ig{transform:scale(1.34)}
+#ws .arcg{transform-box:view-box;transition:transform .26s cubic-bezier(.25,1.2,.4,1),opacity .14s;opacity:0}
+#ws .arcg.noanim{transition:opacity .14s}
+#ws .arcg.show{opacity:1}
+#ws .arc{fill:none;stroke:#1e90ff;stroke-width:6;stroke-linecap:butt;filter:drop-shadow(0 0 7px rgba(30,144,255,.95))}
+#ws .nm{fill:#fff;font-size:12px;font-weight:700;letter-spacing:1.2px;text-anchor:middle;text-transform:uppercase}
+#ws .sb{fill:#8ec9ff;font-size:10px;font-weight:600;letter-spacing:1px;text-anchor:middle}
+#ws .nm.flash,#ws .sb.flash{animation:flash .18s ease-out}
+@keyframes flash{from{opacity:.2;transform:translateY(3px)}to{opacity:1;transform:none}}
+</style></head>
+<body>
+<svg id="ws" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="c"><div id="w" style="width:100px;height:100px"></div></div>
+<script src="buddy-sprite.js"></script>
+<script>
+var S={size:100,rm:true,raw:''},w=document.getElementById('w'),svg=document.getElementById('ws');
+function paint(s){
+  S=Object.assign(S,s||{});
+  w.style.width=w.style.height=S.size+'px';
+  KefiBuddy.apply(w,S);
+}
+paint();
+kefiBuddy.get().then(paint);
+kefiBuddy.onSettings(paint);
+
+/* ---- task wheel -------------------------------------------------------
+   Open:   double right-click  (or double left-click on the buddy)
+   Aim:    just move the mouse towards an icon (like the GTA weapon wheel)
+   Select: left-click / right-click, or hold the 2nd right button and let go
+   Close:  click the middle or outside the ring
+------------------------------------------------------------------------- */
+var ICONS={
+ home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h4.5v-6h4v6h4.5V10"/>',
+ work:'<path d="M3 7a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ sparkle:'<path d="M11 3.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6L3.5 11l5.6-1.9z"/><path d="M19 3v4M17 5h4"/>',
+ savetube:'<path d="M12 3.5v11"/><path d="M7.5 10.5l4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/>',
+ wc:'<path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/>',
+ more:'<circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/>'
+};
+var ITEMS=[['home','Kefi Hub'],['work','Workspace'],['sparkle','Logo remover'],['savetube','SaveTube'],['wc','World chat'],['more','More']];
+var N=ITEMS.length,STEP=2*Math.PI/N;
+var wheel=false,hover=-1,Ri=0,Ro=0,SZ=0,CXY=0,rot=0,arcG=null,nm=null,sb=null,its=[];
+
+function pt(r,a){return (CXY+r*Math.cos(a)).toFixed(2)+','+(CXY+r*Math.sin(a)).toFixed(2)}
+function wedge(a0,a1,r0,r1){return 'M'+pt(r1,a0)+' A'+r1+' '+r1+' 0 0 1 '+pt(r1,a1)+' L'+pt(r0,a1)+' A'+r0+' '+r0+' 0 0 0 '+pt(r0,a0)+' Z'}
+
+function build(){
+  Ri=Math.max(76,S.size/2+52); Ro=Ri+72; SZ=2*(Ro+26); CXY=SZ/2;
+  var C=(2*Math.PI*Ro).toFixed(1),h='';
+  h+='<circle class="disc" cx="'+CXY+'" cy="'+CXY+'" r="'+Ro+'"/>';
+  h+='<circle class="core" cx="'+CXY+'" cy="'+CXY+'" r="'+Ri+'"/>';
+  for(var i=0;i<N;i++){var b=-Math.PI/2+(i+.5)*STEP;h+='<line class="sep" x1="'+pt(Ri,b).split(',')[0]+'" y1="'+pt(Ri,b).split(',')[1]+'" x2="'+pt(Ro,b).split(',')[0]+'" y2="'+pt(Ro,b).split(',')[1]+'"/>'}
+  h+='<circle class="rim" cx="'+CXY+'" cy="'+CXY+'" r="'+Ro+'" style="--c:'+C+';stroke-dasharray:'+C+'"/>';
+  var rm=(Ri+Ro)/2;
+  ITEMS.forEach(function(it,i){
+    var c=-Math.PI/2+i*STEP,p=pt(rm,c).split(',');
+    h+='<g class="it" data-i="'+i+'"><path class="hl" d="'+wedge(c-STEP/2+.012,c+STEP/2-.012,Ri+2,Ro-2)+'"/>'
+     +'<g transform="translate('+p[0]+' '+p[1]+')"><g class="pp" style="--i:'+i+'"><g class="ig"><g class="ico" transform="translate(-19 -19) scale(1.58)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICONS[it[0]]+'</g></g></g></g></g>';
+  });
+  var w=STEP*.8,top=-Math.PI/2;
+  h+='<g class="arcg noanim"><path class="arc" d="M'+pt(Ro,top-w/2)+' A'+Ro+' '+Ro+' 0 0 1 '+pt(Ro,top+w/2)+'"/></g>';
+  var ty=CXY+S.size/2+17;
+  h+='<text class="nm" x="'+CXY+'" y="'+ty+'"></text><text class="sb" x="'+CXY+'" y="'+(ty+15)+'"></text>';
+  svg.setAttribute('viewBox','0 0 '+SZ+' '+SZ);
+  svg.innerHTML=h;
+  its=[].slice.call(svg.querySelectorAll('.it'));
+  arcG=svg.querySelector('.arcg');arcG.style.transformOrigin=CXY+'px '+CXY+'px';
+  nm=svg.querySelector('.nm');sb=svg.querySelector('.sb');
+  rot=0;label(-1);
+}
+function label(i){
+  nm.textContent=i<0?'Kefi Buddy':ITEMS[i][1];
+  sb.textContent=i<0?'choose a task':'\u25C2  '+(i+1)+' / '+N+'  \u25B8';
+  [nm,sb].forEach(function(t){t.classList.remove('flash');void t.getBoundingClientRect();t.classList.add('flash')});
+}
+function setHover(i){
+  if(i===hover)return;
+  var was=hover; hover=i;
+  its.forEach(function(g,k){g.classList.toggle('on',k===i)});
+  if(i<0){arcG.classList.remove('show');label(-1);return}
+  var target=i*360/N;
+  if(was<0){ /* first aim: appear straight at the icon, no spin */
+    arcG.classList.add('noanim');rot=target;arcG.style.transform='rotate('+rot+'deg)';void arcG.getBoundingClientRect();
+    arcG.classList.remove('noanim');
+  }else{ /* later: slide round the rim the short way */
+    var d=((target-rot)%360+540)%360-180;rot+=d;arcG.style.transform='rotate('+rot+'deg)';
+  }
+  arcG.classList.add('show');label(i);
+}
+function aim(e){
+  var dx=e.clientX-innerWidth/2,dy=e.clientY-innerHeight/2,d=Math.sqrt(dx*dx+dy*dy);
+  d/=(innerWidth/SZ)||1;
+  if(d<Ri*.5||d>Ro+34){setHover(-1);return}
+  var a=Math.atan2(dy,dx)+Math.PI/2; // 0 = straight up
+  setHover(((Math.round(a/STEP)%N)+N)%N);
+}
+function openWheel(){
+  if(wheel)return;
+  build();
+  kefiBuddy.wheel(true,Math.round(SZ));
+  hover=-1; wheel=true;
+  setTimeout(function(){if(wheel)document.body.classList.add('wheel')},50);
+}
+function closeWheel(){
+  if(!wheel)return;
+  wheel=false;hover=-1;document.body.classList.remove('wheel');
+  setTimeout(function(){if(!wheel)kefiBuddy.wheel(false,0)},230);
+}
+function choose(){
+  if(hover<0){closeWheel();return}
+  var id=ITEMS[hover][0];
+  closeWheel();
+  if(id==='more')setTimeout(function(){kefiBuddy.menu()},240);
+  else kefiBuddy.goto(id);
+}
+
+/* ---- drag / click / double-click (left) + double right-click ---- */
+var down=false,lx=0,ly=0,moved=0,tmr=0;
+var rTmr=0,rHold=false,rOpenedAt=0;
+addEventListener('mousedown',function(e){
+  if(e.button===2){
+    if(wheel){choose();return}
+    if(rTmr){clearTimeout(rTmr);rTmr=0;openWheel();rHold=true;rOpenedAt=Date.now();}      /* 2 quick right-clicks -> wheel */
+    else rTmr=setTimeout(function(){rTmr=0;kefiBuddy.menu()},320);                         /* 1 right-click -> old menu */
+    return;
+  }
+  if(e.button!==0)return;
+  if(wheel){choose();return}
+  down=true;lx=e.screenX;ly=e.screenY;moved=0;
+});
+addEventListener('mouseup',function(e){
+  if(e.button===2){
+    if(rHold){rHold=false;if(wheel&&hover>=0&&Date.now()-rOpenedAt>220)choose()}  /* hold + release over a slice = select */
+    return;
+  }
+  if(!down)return;down=false;
+  if(moved>4){kefiBuddy.done();return}
+  if(tmr){clearTimeout(tmr);tmr=0;openWheel()}           /* 2 quick left-clicks -> wheel */
+  else tmr=setTimeout(function(){tmr=0;kefiBuddy.open()},260); /* 1 click -> open Hub */
+});
+addEventListener('mousemove',function(e){
+  if(wheel){aim(e);return}
+  if(!down)return;
+  var dx=e.screenX-lx,dy=e.screenY-ly;lx=e.screenX;ly=e.screenY;
+  moved+=Math.abs(dx)+Math.abs(dy);
+  if(moved>4)kefiBuddy.move(dx,dy);
+});
+addEventListener('contextmenu',function(e){e.preventDefault()});
+</script>
+</body></html>

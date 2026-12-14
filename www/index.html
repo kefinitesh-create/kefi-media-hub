@@ -677,19 +677,6 @@ span.amt{cursor:default}
 .st-plat button{cursor:pointer}.st-plat .sx{padding:0;border:0;background:none;color:var(--faint);font-size:12px;line-height:1}.st-plat .sx:hover{color:#ff6b6b}
 .st-plat form{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:4px}.st-plat form input{flex:1 1 180px;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:9px 14px;outline:0}
 .st-plat form button{color:#fff;border:0;border-radius:12px;font-weight:600;background:linear-gradient(135deg,var(--a1),var(--a3))}
-.st-mode{display:inline-flex;gap:4px;padding:4px;margin:10px 18px 4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.st-mode button{cursor:pointer;border:0;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;background:none;color:var(--mut);transition:background .2s,color .2s}
-.st-mode button.on{background:linear-gradient(135deg,var(--a1),var(--a3));color:#fff}
-.st-mode button:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
-.st-idp{margin:6px 18px 6px;padding:14px;border-radius:20px;border:1px solid var(--line);background:var(--glass)}
-.st-idp[hidden]{display:none}
-.st-idrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.st-idrow label{font-size:13px;font-weight:600;color:var(--mut)}
-.st-idrow select,.st-idrow input{flex:1 1 200px;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 14px;outline:0}
-.st-idrow select{flex:0 1 240px}.st-idrow select option{color:#111}
-.st-idrow select:focus,.st-idrow input:focus{border-color:var(--a1)}
-.st-idrow input[hidden]{display:none}
-.st-idp small{display:block;margin-top:10px;font-size:12px;color:var(--faint)}
 .st-stk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:4px 18px 8px;font-size:14px;color:var(--mut);cursor:pointer}.st-stk small{width:100%;color:var(--faint);font-size:12px}
 .st-aid{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 6px 6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;color:var(--mut)}.st-aid b{color:var(--ink);font-weight:600;letter-spacing:.02em}
 .st-aid button{cursor:pointer;font:inherit;font-size:12px;font-weight:600;color:var(--ink);padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08)}
@@ -752,6 +739,12 @@ span.amt{cursor:default}
 .gd-dl{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:15px;font-weight:700;color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 10px 30px -10px var(--a1);transition:transform .2s}
 .gd-dl:hover{transform:translateY(-1px)}.gd-dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .gd-dl svg{width:18px;height:18px}
+.gd-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.gd-up{display:inline-flex;flex-wrap:wrap;gap:8px}.gd-up[hidden]{display:none}
+.gd-ub{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:var(--ink);padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);transition:background .2s,transform .2s}
+.gd-ub:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}.gd-ub:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.gd-ub[hidden]{display:none}.gd-dl.off{opacity:.45;filter:grayscale(.5);cursor:not-allowed;pointer-events:auto}.gd-dl.off:hover{transform:none}.gd-ub.busy{opacity:.55;pointer-events:none}
+.gd-rm{font-weight:500;color:var(--mut);background:none}.gd-rm:hover{background:rgba(255,69,58,.45);color:var(--ink)}
 .gd-meta{display:block;margin:8px 2px 0;font-size:12px;color:var(--faint)}
 .gd-p h4{margin:26px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--a1)}
 .gd-ol{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -912,7 +905,7 @@ span.amt{cursor:default}
     <div class="eyebrow rv">SaveTube</div>
     <h2 class="rv d1">Paste a link. <em>Save the video.</em></h2>
     <div class="st-top rv d2">
-      <p class="st-sub">Download videos or audio from YouTube, Instagram, Facebook and more. Choose MP4 in HD or MP3.</p>
+      <p class="st-sub">Download videos or audio from YouTube, Instagram, Facebook, Pond5 and more. Choose MP4 in HD or MP3.</p>
       <div class="st-guides"><small>Install guide</small><div class="st-gb"><button type="button" data-guide="windows"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7H3zM11.5 4.3 21 3v8.4h-9.5zM3 12.6h7.5v7L3 18.5zM11.5 12.6H21V21l-9.5-1.3z"/></svg>Windows</button><button type="button" data-guide="mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac</button></div></div>
     </div>
     <div class="st-shell rv d3">
@@ -921,30 +914,6 @@ span.amt{cursor:default}
         <button type="button" class="st-go" id="st-go">Download</button>
       </div>
       <div class="st-msg" id="st-msg" role="status"></div>
-      <div class="st-mode" role="tablist" aria-label="Download method">
-        <button type="button" role="tab" id="st-m-link" data-m="link" class="on" aria-selected="true">Paste link</button>
-        <button type="button" role="tab" id="st-m-id" data-m="id" aria-selected="false">Asset ID</button>
-      </div>
-      <div class="st-idp" id="st-idp" hidden>
-        <div class="st-idrow">
-          <label for="st-site">Website</label>
-          <select id="st-site" aria-label="Website the asset is on">
-            <option value="storyblocks.com">Storyblocks</option>
-            <option value="elements.envato.com">Envato Elements</option>
-            <option value="videohive.net">VideoHive</option>
-            <option value="audiojungle.net">AudioJungle</option>
-            <option value="pond5.com">Pond5</option>
-            <option value="motionarray.com">Motion Array</option>
-            <option value="pexels.com">Pexels</option>
-            <option value="pixabay.com">Pixabay</option>
-            <option value="freesound.org">Freesound</option>
-            <option value="mixkit.co">Mixkit</option>
-            <option value="__other">Other website…</option>
-          </select>
-          <input id="st-site2" type="text" inputmode="url" placeholder="Paste the website, e.g. example.com" aria-label="Website address" autocomplete="off" hidden>
-        </div>
-        <small id="st-idhint">Type the asset ID in the box above (numbers or letters, like SBA-300462931 or 113845183), choose the website it is on, then press Download. SaveTube searches that website for the ID and saves the preview with its ID in the file name.</small>
-      </div>
       <div class="st-srv"><button type="button" id="st-srvb" aria-expanded="false">Downloader server settings</button>
         <form id="st-srvf" hidden><input id="st-srvi" type="url" placeholder="https://your-downloader.onrender.com" aria-label="Downloader server address" autocomplete="off"><button type="submit">Save &amp; test</button><small>Paste the address of your hosted SaveTube server (the app.py in the server folder). It is saved on this device.</small></form>
       </div>
@@ -962,11 +931,12 @@ span.amt{cursor:default}
   </section>
   <section class="seq inst" id="inst">
     <div class="eyebrow rv">Keep it close</div>
-    <h2 class="rv d1">Add Kefi to your <em>home screen.</em></h2>
+    <h2 class="rv d1">Get the Kefi <em>desktop app.</em></h2>
     <div class="ic2 rv d2">
       <div class="ib"><div class="e2">💻</div><b>Desktop</b><p>Opens in its own window from your desktop, Dock or taskbar.</p><button class="pill" onclick="installApp('d')"><span>Add to desktop</span><i>↓</i></button></div>
-      <div class="ib"><div class="e2">📱</div><b>Mobile</b><p>One tap from your phone's home screen, like any other app.</p><button class="pill" onclick="installApp('m')"><span>Add to home screen</span><i>↓</i></button></div>
+      <div class="ib"><div class="e2">🚀</div><b>Kefi app + buddy</b><p>Install the newest app. It replaces the old version and keeps your data.</p><button class="pill" id="getApp" onclick="getApp()"><span>Install new version</span><i>↓</i></button></div>
     </div>
+    <p style="text-align:center;margin:16px 0 0;font-size:13px;opacity:.7">On a phone? <a href="#" onclick="installApp('m');return false" style="color:inherit;text-decoration:underline">Add to home screen</a></p>
     <p id="instnote" role="status"></p>
   </section>
 </main>
@@ -996,7 +966,7 @@ span.amt{cursor:default}
       <section class="gd-p" data-panel="windows" role="tabpanel">
         <h3>SaveTube on Windows</h3>
         <p class="gd-lead">Install a small helper once and SaveTube downloads become unlimited, with no &ldquo;Server is busy&rdquo;. It needs no admin password, no CMD and no Terminal, and it starts silently every time you log in.</p>
-        <a class="gd-dl" href="downloads/SaveTube-Windows.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download SaveTube-Windows.zip</a>
+        <div class="gd-act"><a class="gd-dl" href="downloads/SaveTube-Windows.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download SaveTube-Windows.zip</a><div class="gd-up" data-os="windows" hidden><label class="gd-ub" tabindex="0">Upload new version<input type="file" accept=".zip,application/zip" hidden></label><button type="button" class="gd-ub gd-rm" hidden>Delete file</button></div></div>
         <small class="gd-meta">Small file (6 KB) &middot; one-time setup, about 2&ndash;5 minutes</small>
         <h4>How to use it</h4>
         <ol class="gd-ol"><li><b>Download</b> the file with the button above.</li><li><b>Right-click the zip &rarr; Extract All.</b> Don&rsquo;t run it from inside the zip.</li><li><b>Double-click</b> <code>INSTALL-WINDOWS.bat</code>. If Windows says &ldquo;protected your PC&rdquo;, click <b>More info &rarr; Run anyway</b>.</li><li><b>Wait until you see DONE</b> (internet needed during setup).</li><li>Come back here, open <b>Downloader server settings</b>, paste <code>http://localhost:8000</code> and press <b>Save &amp; test</b>. Only needed once.</li><li><b>Paste a video link and press Download.</b> Choose MP4 (HD) or MP3.</li></ol>
@@ -1005,7 +975,7 @@ span.amt{cursor:default}
       <section class="gd-p" data-panel="mac" role="tabpanel">
         <h3>SaveTube on Mac</h3>
         <p class="gd-lead">Install a small helper once and SaveTube downloads become unlimited, with no &ldquo;Server is busy&rdquo;. It needs no admin password and no Terminal typing, and it starts silently every time you log in.</p>
-        <a class="gd-dl" href="downloads/SaveTube-Mac.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download SaveTube-Mac.zip</a>
+        <div class="gd-act"><a class="gd-dl" href="downloads/SaveTube-Mac.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download SaveTube-Mac.zip</a><div class="gd-up" data-os="mac" hidden><label class="gd-ub" tabindex="0">Upload new version<input type="file" accept=".zip,application/zip" hidden></label><button type="button" class="gd-ub gd-rm" hidden>Delete file</button></div></div>
         <small class="gd-meta">Small file (6 KB) &middot; one-time setup, about 2&ndash;5 minutes</small>
         <h4>How to use it</h4>
         <ol class="gd-ol"><li><b>Download</b> the file with the button above, then <b>double-click the zip</b> to unzip it.</li><li><b>Right-click</b> <code>INSTALL-MAC.command</code> &rarr; <b>Open</b> &rarr; <b>Open</b>. The right-click is needed only the first time because of macOS security.</li><li><b>Wait until you see DONE</b> (internet needed during setup), then close the window.</li><li>Come back here, open <b>Downloader server settings</b>, paste <code>http://localhost:8000</code> and press <b>Save &amp; test</b>. Only needed once.</li><li><b>Paste a video link and press Download.</b> Choose MP4 (HD) or MP3.</li></ol>
@@ -2114,6 +2084,21 @@ function installApp(k){
   var n=document.getElementById('instnote');n.innerHTML=t;n.classList.add('on');
 }
 
+/* ---- install / update the desktop app in one click (newest installer from the GitHub Release) ---- */
+function getApp(){
+  var ua=navigator.userAgent,n=document.getElementById('instnote'),repo=window.KEFI_REPO||'';
+  function say(t){n.innerHTML=t;n.classList.add('on')}
+  if(/Android|iPhone|iPad|iPod/.test(ua)){say('The desktop app is for Windows and Mac computers. Open this page on your computer.');return}
+  if(!repo&&/\.github\.io$/.test(location.hostname)){var r=location.pathname.split('/')[1];if(r)repo=location.hostname.split('.')[0]+'/'+r}
+  if(!repo){say('Download link not set yet. Admin: add your GitHub repo to KEFI_REPO in cloud-config.js.');return}
+  var base='https://github.com/'+repo+'/releases/latest',win=/Windows/.test(ua),a=document.createElement('a');
+  a.href=win?base+'/download/Kefi-Buddy-Setup.exe':base;a.rel='noopener';if(!win)a.target='_blank';
+  document.body.appendChild(a);a.click();a.remove();
+  say(win?'Downloading the new Kefi app. Open <b>Kefi-Buddy-Setup.exe</b> when it finishes: it replaces the old version and keeps your data. If Windows warns, choose <b>More info → Run anyway</b>. If it says Kefi is still running, right-click the Kefi icon near the clock, choose <b>Quit Kefi</b>, then try again.'
+   :'Opening the download page. Pick the <b>.dmg</b> for your Mac (Apple Silicon or Intel), open it and drag Kefi to Applications to replace the old version.');
+}
+if(window.kefiBuddy&&window.kefiBuddy.set){var ga=document.querySelector('#getApp span');if(ga)ga.textContent='Update to new version'}
+
 /* ---------- search + company filter (nav) + skip ---------- */
 function skipEnd(){scrollTo({top:document.documentElement.scrollHeight,behavior:reduce?'auto':'smooth'})}
 (function(){
@@ -2454,52 +2439,27 @@ applySaved('image');sync();resetHist();
   function api(){var v='';try{v=localStorage.getItem(KEY)||''}catch(e){}return (v||(window.KEFI_SAVETUBE_API||'')).replace(/\/+$/,'')}
   function msg(t,e){var m=$('st-msg');m.textContent=t;m.className='st-msg'+(e?' err':'')}
   function dur(s){return s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):''}
-  var LIST=[],BUSY=0,MODE='link',MK='kefi_savetube_mode',SK2='kefi_savetube_site',SAVED={link:'',id:''};
+  var LIST=[],BUSY=0;
   var DL='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download';
   var ICA='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
   var ICV='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>';
   function sameUrl(a,b){return a.replace(/\/+$/,'')===b.replace(/\/+$/,'')}
-  function site(){var v=$('st-site').value;return v==='__other'?$('st-site2').value.trim():v}
-  function setMode(m,quiet){
-    SAVED[MODE]=$('st-url').value;MODE=m;var id=m==='id';
-    [].forEach.call(document.querySelectorAll('.st-mode button'),function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-    $('st-idp').hidden=!id;
-    $('st-url').value=SAVED[m]||'';
-    $('st-url').placeholder=id?'Enter asset ID, e.g. SBA-300462931 or 113845183':'Paste a video link';
-    $('st-url').setAttribute('aria-label',id?'Asset ID':'Video link');
-    $('st-url').inputMode=id?'text':'url';
-    if(!quiet){msg('');$('st-url').focus()}
-    try{localStorage.setItem(MK,m)}catch(e){}
-  }
-  function otherToggle(){var o=$('st-site').value==='__other';$('st-site2').hidden=!o;if(o)$('st-site2').focus();try{localStorage.setItem(SK2,$('st-site').value)}catch(e){}}
   async function info(){
-    var byId=MODE==='id',url='',aid='',web='';
-    if(byId){
-      aid=$('st-url').value.trim().replace(/\s+/g,'');web=site();
-      if(!aid){msg('Enter the asset ID first.',1);return}
-      if(!web){msg('Paste the website the asset is on.',1);$('st-site2').focus();return}
-    }else{
-      var m0=$('st-url').value.match(/https?:\/\/[^\s<>"']+/i);url=m0?m0[0].replace(/[.,;)\]]+$/,''):$('st-url').value.trim();
-      if(!url){msg('Paste a link first.',1);return}
-    }
+    var m0=$('st-url').value.match(/https?:\/\/[^\s<>"']+/i),url=m0?m0[0].replace(/[.,;)\]]+$/,''):$('st-url').value.trim();
+    if(!url){msg('Paste a link first.',1);return}
     if(!api()){msg('SaveTube is not connected yet. Add your downloader server address below.',1);srv(true);return}
-    var dup=!byId&&LIST.find(function(x){return sameUrl(x.url,url)});
+    var dup=LIST.find(function(x){return sameUrl(x.url,url)});
     if(dup){LIST.splice(LIST.indexOf(dup),1);LIST.unshift(dup);render(dup);$('st-url').value='';msg('That link is already in your list. Moved to the top.');return}
-    $('st-go').disabled=true;msg(byId?'Searching the website for this asset ID…':'Reading link…');
+    $('st-go').disabled=true;msg('Reading link…');
     try{
-      var r=await fetch(api()+'/api/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(byId?{by_id:true,site:web,asset_id:aid}:{url:url,stock:false})});
+      var r=await fetch(api()+'/api/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url,stock:false})});
       var d=await r.json();if(!r.ok)throw new Error(d.error);
-      if(byId){
-        url=d.url||url;
-        var dup2=LIST.find(function(x){return sameUrl(x.url,url)});
-        if(dup2){LIST.splice(LIST.indexOf(dup2),1);LIST.unshift(dup2);render(dup2);$('st-url').value='';msg('That asset is already in your list. Moved to the top.');$('st-go').disabled=false;return}
-      }
       var it={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),url:url,title:d.title||'Untitled',thumb:d.thumbnail||'',
         sub:[d.site,d.uploader,dur(d.duration)].filter(Boolean).join(' • '),h:(d.heights&&d.heights.length?d.heights:[0]),tab:d.kind==='video'?'video':'audio',stock:!!d.stock,aid:d.asset_id||'',kind:d.kind||'',ext:d.ext||''};
       LIST.unshift(it);render(it);
       $('st-url').value='';$('st-url').focus();
-      msg(byId?'Found. Enter another asset ID to add more. Your list stays until you refresh or close this page.':'Added. Paste another link to add more. Your list stays until you refresh or close this page.');
-    }catch(e){var em=e.message||'';if(byId&&/valid link starting with http/i.test(em))em='Your downloader server is still the old version, so it cannot read asset IDs. Update it: run INSTALL-WINDOWS.bat (or INSTALL-MAC.command) from the new install guide zip, or redeploy the new app.py on your hosted server.';msg(em==='Failed to fetch'?'Cannot reach the downloader server. Try again in a moment.':(em||'Something went wrong.'),1)}
+      msg('Added. Paste another link to add more. Your list stays until you refresh or close this page.');
+    }catch(e){var em=e.message||'';msg(em==='Failed to fetch'?'Cannot reach the downloader server. Try again in a moment.':(em||'Something went wrong.'),1)}
     $('st-go').disabled=false;
   }
   function render(fresh){
@@ -2516,7 +2476,7 @@ applySaved('image');sync();resetHist();
       '<div class="st-tbl"><table><thead><tr><th>File type</th><th>Format</th><th>Action</th></tr></thead><tbody></tbody></table></div>';
     var img=w.querySelector('img');if(it.thumb)img.src=it.thumb;else img.style.visibility='hidden';
     w.querySelector('h3').textContent=it.title;w.querySelector('small').textContent=it.sub;
-    w.querySelector('.st-x').onclick=function(){LIST.splice(LIST.indexOf(it),1);render();msg(LIST.length?'Removed.':'List cleared. Add a link or asset ID to start again.')};
+    w.querySelector('.st-x').onclick=function(){LIST.splice(LIST.indexOf(it),1);render();msg(LIST.length?'Removed.':'List cleared. Add a link to start again.')};
     if(it.stock){var ai=w.querySelector('.st-aid b'),cb=w.querySelector('.st-aid button');ai.textContent=it.aid||'not shown on this page';if(!it.aid)cb.hidden=true;
       cb.onclick=function(){try{navigator.clipboard.writeText(it.aid);cb.textContent='Copied'}catch(e){}};}
     else w.querySelector('.st-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b){it.tab=b.dataset.t;fill(w,it)}});
@@ -2570,7 +2530,7 @@ applySaved('image');sync();resetHist();
   }
   $('st-all-a').onclick=function(){bulk('audio')};
   $('st-all-v').onclick=function(){bulk('video')};
-  $('st-clear').onclick=function(){LIST=[];render();msg('List cleared. Add a link or asset ID to start again.')};
+  $('st-clear').onclick=function(){LIST=[];render();msg('List cleared. Add a link to start again.')};
   function srv(o){var f=$('st-srvf');f.hidden=!o;$('st-srvb').setAttribute('aria-expanded',o);if(o){$('st-srvi').value=api();$('st-srvi').focus()}}
   $('st-srvb').onclick=function(){srv($('st-srvf').hidden)};
   $('st-srvf').onsubmit=async function(e){
@@ -2586,10 +2546,6 @@ applySaved('image');sync();resetHist();
       msg('Connected. Paste a link and press Download.');srv(false);
     }catch(x){msg('Could not reach that server. Check the address and that it is running.',1)}
   };
-  [].forEach.call(document.querySelectorAll('.st-mode button'),function(b){b.onclick=function(){if(b.dataset.m!==MODE)setMode(b.dataset.m)}});
-  $('st-site').onchange=otherToggle;
-  $('st-site2').addEventListener('keydown',function(e){if(e.key==='Enter')info()});
-  try{var sv=localStorage.getItem(SK2);if(sv&&[].some.call($('st-site').options,function(o){return o.value===sv}))$('st-site').value=sv;otherToggle();if(localStorage.getItem(MK)==='id')setMode('id',1)}catch(e){}
   $('st-go').onclick=info;
   $('st-url').addEventListener('keydown',function(e){if(e.key==='Enter')info()});
 })();
@@ -2642,7 +2598,69 @@ applySaved('image');sync();resetHist();
     g.querySelectorAll('.gd-p').forEach(function(p){p.classList.toggle('on',p.dataset.panel===k)});
     g.querySelector('.gd-body').scrollTop=0;
   }
-  function open(k,from){last=from||null;g.hidden=false;g.classList.add('show');document.body.style.overflow='hidden';show(k);document.getElementById('gd-x').focus()}
+
+  /* ---- the installers live in the cloud: upload puts the file there (replacing the old one), delete removes it ---- */
+  var FILES={windows:'SaveTube-Windows.zip',mac:'SaveTube-Mac.zip'},BASE={};
+  function fsz(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+  function pathOf(k){return 'savetube/'+FILES[k]}
+  function panel(k){return g.querySelector('.gd-p[data-panel="'+k+'"]')}
+  function edOK(){return !!(ON&&canEdit())}
+  /* state: 'file' (info given) | 'none' (nothing uploaded) | 'check' (asking the cloud) | 'builtin' (cloud off or unreachable) */
+  function paint(k,state,info){
+    var p=panel(k),a=p.querySelector('.gd-dl'),m=p.querySelector('.gd-meta'),up=p.querySelector('.gd-up'),rm=p.querySelector('.gd-rm'),lab=p.querySelector('label.gd-ub'),h=p.querySelector('.gd-hint'),ed=edOK();
+    if(!BASE[k])BASE[k]={href:a.getAttribute('href'),meta:m.innerHTML};
+    if(!h){m.insertAdjacentHTML('afterend','<small class="gd-meta gd-hint" hidden>Choose a .zip and it replaces the current file for everyone automatically.</small>');h=p.querySelector('.gd-hint')}
+    var off=state==='none'||state==='check';
+    a.classList.toggle('off',off);a.setAttribute('aria-disabled',off);
+    up.hidden=!ed||state==='check';rm.hidden=!(ed&&state==='file');h.hidden=!ed||state==='check';
+    lab.firstChild.nodeValue=state==='file'?'Upload new version':'Upload file';
+    if(state==='file'){var ts=Date.parse(info.updated_at||info.created_at||'')||Date.now();
+      a.href=pub(pathOf(k))+'?download='+encodeURIComponent(FILES[k])+'&v='+ts;a.setAttribute('download','');
+      m.textContent='Uploaded '+new Date(ts).toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' \u00b7 '+fsz((info.metadata&&info.metadata.size)||0)+' \u00b7 one-time setup, about 2\u20135 minutes'}
+    else if(state==='none'){a.removeAttribute('href');a.removeAttribute('download');
+      m.textContent=ed?'No file uploaded yet. Use Upload file to add it.':'This installer is not available yet. Ask an editor to upload it.'}
+    else if(state==='check'){a.removeAttribute('href');a.removeAttribute('download');m.textContent='Checking for the latest file\u2026'}
+    else{a.setAttribute('href',BASE[k].href);a.setAttribute('download','');m.innerHTML=BASE[k].meta}
+  }
+  function paintAll(state,list){Object.keys(FILES).forEach(function(k){
+    paint(k,state==='list'?(list.find(function(o){return o.name===FILES[k]})?'file':'none'):state,list&&list.find(function(o){return o.name===FILES[k]}))})}
+  /* resolves to the list of uploaded files, or null when the cloud could not be reached */
+  function refresh(){
+    if(!ON){paintAll('builtin');return Promise.resolve(null)}
+    return sb('/storage/v1/object/list/'+BKT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefix:'savetube',limit:20})})
+      .then(function(r){return r.json()}).then(function(list){list=Array.isArray(list)?list:[];paintAll('list',list);return list})
+      .catch(function(){paintAll('builtin');return null});
+  }
+  g.addEventListener('click',function(e){var a=e.target.closest('.gd-dl');if(a&&a.classList.contains('off')){e.preventDefault();toast(edOK()?'No file uploaded yet. Use Upload file.':'This installer is not available yet.')}});
+  Object.keys(FILES).forEach(function(k){
+    var p=panel(k),inp=p.querySelector('input[type=file]'),lab=p.querySelector('label.gd-ub'),rm=p.querySelector('.gd-rm');
+    lab.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+    lab.addEventListener('click',function(e){if(!needEdit()){e.preventDefault()}});
+    inp.addEventListener('change',function(){
+      var f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+      if(!/\.zip$/i.test(f.name)){toast('Choose a .zip file.');return}
+      if(f.size>50*1048576){toast('That file is too large (50 MB max).');return}
+      if(!needEdit())return;
+      var was=lab.firstChild.nodeValue;lab.classList.add('busy');lab.firstChild.nodeValue='Uploading\u2026';
+      upObj(pathOf(k),new Blob([f],{type:'application/zip'}))
+        .then(function(){toast('Done. The new file replaced the old one for everyone.');return refresh()})
+        .catch(function(x){toast(+x.message===401||+x.message===403?'Your account cannot upload. Ask for edit permission.':'Upload failed. Try again.')})
+        .then(function(){lab.classList.remove('busy');if(lab.firstChild.nodeValue==='Uploading\u2026')lab.firstChild.nodeValue=was});
+    });
+    rm.addEventListener('click',function(){
+      if(!needEdit())return;
+      if(!confirm('Delete '+FILES[k]+'? Nobody will be able to download it until a new file is uploaded.'))return;
+      rm.disabled=true;
+      sb('/storage/v1/object/'+BKT+'/'+pathOf(k),{method:'DELETE'})
+        .then(function(){return refresh()})
+        .then(function(list){
+          if(list&&list.some(function(o){return o.name===FILES[k]}))toast('The file is still there. Your account may not have permission to delete it.');
+          else toast('File deleted.')})
+        .catch(function(x){toast(+x.message===404?'There is no uploaded file to delete.':'Could not delete. Try again.');refresh()})
+        .then(function(){rm.disabled=false});
+    });
+  });
+  function open(k,from){if(ON)paintAll('check');refresh();last=from||null;g.hidden=false;g.classList.add('show');document.body.style.overflow='hidden';show(k);document.getElementById('gd-x').focus()}
   function close(){g.classList.remove('show');g.hidden=true;document.body.style.overflow='';if(last)last.focus()}
   document.querySelectorAll('.st-gb button').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.guide,b)})});
   g.querySelectorAll('.gd-tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.guide)})});
@@ -2650,6 +2668,99 @@ applySaved('image');sync();resetHist();
   g.addEventListener('click',function(e){if(e.target===g)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g.classList.contains('show'))close()});
   if(location.hash==='#guide-windows'||location.hash==='#guide-mac')open(location.hash.slice(7));
+})();
+</script>
+<script src="buddy-sprite.js"></script>
+<script>
+/* Kefi buddy options: upload your own avatar, change size live, show it over other windows */
+(function(){
+  var KB=window.KefiBuddy,E=!!(window.kefiBuddy&&window.kefiBuddy.set),KEY='kefi-buddy-v1';
+  var S={size:100,rm:true,raw:''},pip=null,pipEl=null;
+  try{var j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
+  var css=document.createElement('style');
+  css.textContent='.kb-pill{position:fixed;left:14px;bottom:14px;z-index:9999;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,24,.85);color:#fff;font:600 13px system-ui;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}'
+  +'.kb-box{position:fixed;left:14px;bottom:56px;z-index:9999;width:260px;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(18,18,22,.92);color:#fff;font:500 13px system-ui;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:10px}'
+  +'.kb-box[hidden]{display:none}'
+  +'.kb-prev{height:110px;border-radius:12px;display:grid;place-items:center;background:repeating-conic-gradient(#2a2a30 0 25%,#1d1d22 0 50%) 0 0/16px 16px}'
+  +'.kb-row{display:flex;gap:8px}.kb-b{flex:1;padding:8px 10px;border-radius:10px;border:0;background:#0a84ff;color:#fff;font:600 12.5px system-ui;cursor:pointer}.kb-b.kb-g{flex:0 0 auto;background:rgba(255,255,255,.12)}.kb-b:disabled{opacity:.4;cursor:default}'
+  +'.kb-a{display:block;text-align:center;text-decoration:none;box-sizing:border-box;padding:10px 12px;background:linear-gradient(135deg,#0a84ff,#5e5ce6)}.kb-a[hidden]{display:none}.kb-c{display:flex;gap:8px;align-items:center}.kb-l{display:flex;justify-content:space-between}.kb-box input[type=range]{width:100%}.kb-n{font-size:11px;opacity:.6;line-height:1.35}';
+  document.head.appendChild(css);
+  var pill=document.createElement('button');pill.className='kb-pill';pill.textContent='Kefi buddy';
+  var box=document.createElement('div');box.className='kb-box';box.hidden=true;
+  box.innerHTML='<div class="kb-prev"><div id="kbPrev" style="width:84px;height:84px"></div></div>'
+  +'<div class="kb-row"><button class="kb-b" id="kbUp">Upload your buddy</button><button class="kb-b kb-g" id="kbReset">Reset</button></div>'
+  +'<label class="kb-c"><input type="checkbox" id="kbRm"> Remove plain background</label>'
+  +'<div class="kb-l"><span>Size</span><b id="kbVal"></b></div><input type="range" id="kbSize" min="60" max="300" step="2">'
+  +'<a class="kb-b kb-a" id="kbDl" target="_blank" rel="noopener" hidden>⬇ Add Buddy to my desktop</a>'
+  +'<button class="kb-b" id="kbGo"></button><div class="kb-n" id="kbNote"></div><input type="file" id="kbFile" accept="image/*" hidden>';
+  document.body.appendChild(pill);document.body.appendChild(box);
+  function $(i){return document.getElementById(i)}
+  function persist(p){if(E)window.kefiBuddy.set(p);else{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
+  function sync(){
+    $('kbRm').checked=!!S.rm;$('kbSize').value=S.size;$('kbVal').textContent=S.size+' px';
+    KB.apply($('kbPrev'),S);
+  }
+  function applyPip(){
+    if(!pip||!pipEl)return;var n=S.size+24;
+    pipEl.style.width=pipEl.style.height=S.size+'px';KB.apply(pipEl,S);
+    try{pip.resizeTo(n,n)}catch(e){}
+  }
+  async function openPip(){
+    try{
+      var n=S.size+24;
+      pip=await documentPictureInPicture.requestWindow({width:n,height:n});
+      var d=pip.document;
+      d.body.style.cssText='margin:0;height:100vh;background:#0b0b10;display:grid;place-items:center;overflow:hidden;cursor:pointer';
+      pipEl=d.createElement('div');d.body.appendChild(pipEl);
+      d.body.onclick=function(){try{window.focus()}catch(e){}};
+      pip.addEventListener('pagehide',function(){pip=null;pipEl=null});
+      applyPip();
+    }catch(e){}
+  }
+  var go=$('kbGo'),note=$('kbNote'),dl=$('kbDl'),ua=navigator.userAgent||'';
+  function goLabel(on){go.textContent=on?'Remove Buddy from my desktop':'＋ Add Kefi Buddy to my desktop'}
+  if(E){
+    /* inside the installed Kefi Media Hub app: the buddy is added from here */
+    dl.hidden=true;goLabel(false);
+    note.textContent='Adds the floating Kefi buddy to your desktop. Double right-click it for the task wheel.';
+  }else{
+    /* in a browser: a floating buddy needs the desktop app, so send people to download it first */
+    go.hidden=true;
+    if(/Android|iPhone|iPad|iPod/i.test(ua)){note.textContent='The desktop buddy is for Windows and Mac computers. Open this page on your computer to get it.'}
+    else{
+      var repo=window.KEFI_REPO||'';
+      if(!repo&&/\.github\.io$/.test(location.hostname)){var r=location.pathname.split('/')[1];if(r)repo=location.hostname.split('.')[0]+'/'+r}
+      var win=/Windows/i.test(ua);
+      dl.textContent=win?'⬇ Download Kefi Media Hub app (.exe)':'⬇ Download Kefi Media Hub app (Mac)';
+      if(repo){var base='https://github.com/'+repo+'/releases/latest';dl.href=win?base+'/download/Kefi-Buddy-Setup.exe':base}
+      else dl.onclick=function(e){e.preventDefault();note.textContent='Download link not set yet. Admin: add your GitHub repo to KEFI_REPO in cloud-config.js.'};
+      dl.hidden=false;
+      note.textContent='To put Kefi Buddy on your desktop: 1) download and install the Kefi Media Hub app, 2) open it, 3) tap Kefi buddy → Add Kefi Buddy to my desktop.';
+    }
+  }
+  pill.onclick=function(){box.hidden=!box.hidden;if(E&&!box.hidden)window.kefiBuddy.get().then(function(s){goLabel(!!s.on)})};
+  go.onclick=function(){if(E)window.kefiBuddy.toggle().then(goLabel)};
+  $('kbUp').onclick=function(){$('kbFile').click()};
+  $('kbFile').onchange=function(){
+    var f=this.files&&this.files[0];this.value='';if(!f)return;
+    var fr=new FileReader();
+    fr.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        var r=Math.min(1,400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(im.naturalWidth*r));c.height=Math.max(1,Math.round(im.naturalHeight*r));
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        S.raw=c.toDataURL('image/png');persist({raw:S.raw});sync();applyPip();
+      };
+      im.src=fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+  $('kbReset').onclick=function(){S.raw='';S.size=100;persist({raw:'',size:100});sync();applyPip()};
+  $('kbRm').onchange=function(){S.rm=this.checked;persist({rm:S.rm});sync();applyPip()};
+  $('kbSize').oninput=function(){S.size=+this.value;persist({size:S.size});$('kbVal').textContent=S.size+' px';applyPip()};
+  if(E)window.kefiBuddy.get().then(function(s){S=Object.assign(S,s);sync();goLabel(!!s.on)});
+  sync();
 })();
 </script>
 </body>

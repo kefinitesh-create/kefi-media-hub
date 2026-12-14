@@ -24,6 +24,24 @@ First launch notes: the apps are unsigned. Mac: right-click the app → Open. Wi
 ## Build on your own computer instead
 Needs Node.js 20+. Run `npm install`, then `npm run dist:mac` (on a Mac) or `npm run dist:win` (on Windows). Output is in **dist**.
 
+## Kefi Buddy: add it to your desktop
+The floating buddy only exists in the **Kefi Media Hub desktop app** (browsers cannot float a frameless character over other windows).
+
+**For your team (the flow they see):**
+1. On the website, tap **Kefi buddy** → **Download Kefi Media Hub app (.exe)** (Mac opens the Release page for the `.dmg`).
+2. Double-click `Kefi-Buddy-Setup.exe`. It installs without admin rights and opens the Hub. Unsigned app: Windows shows "More info → Run anyway"; Mac: right-click → Open.
+3. In the app, tap **Kefi buddy** → **＋ Add Kefi Buddy to my desktop**. The buddy appears and starts with the computer. The same button (or the tray icon) removes it.
+4. **Double right-click** the buddy for the GTA-style task wheel (double left-click works too); single right-click opens its menu.
+
+**One-time setup (you):**
+1. In `www/cloud-config.js` set `window.KEFI_REPO='your-github-name/your-repo'` (not needed on `github.io`).
+2. Publish a release: GitHub repo → **Releases → Draft a new release** → tag `v1.1.0` → **Publish**.
+3. The **Build apps** action runs by itself (~10 min) and attaches `Kefi-Buddy-Setup.exe` and `Kefi-Buddy-Mac-*.dmg`. The website's download button always points at the newest release.
+4. For each update: raise `version` in `package.json`, upload the changed files, publish a release with a new tag.
+
+## Website updates reach the app
+The installed app opens the live site (`https://kefinitesh-create.github.io/kefi-media-hub/`), so changes you publish to the website show in the app the next time its Hub window opens. If the computer is offline, the app uses the copy packed inside it. The floating buddy and its wheel are packed in the installer, so changing those needs a new release. To point the app at another address, edit `HUB_URL` at the top of `main.js`.
+
 ## Notes
 - Uploaded files (fonts, logos, outros) and all data stay inside each app/browser on that device. Different installs don't share data.
 - On Android, Chrome's Install app (option 1) is the most reliable; the .apk can't save downloaded files from inside the app.

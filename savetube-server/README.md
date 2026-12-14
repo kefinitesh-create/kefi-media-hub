@@ -17,5 +17,3 @@ Downloads are unlimited: there is no job cap, so "Server is busy" never appears.
 Keep yt-dlp updated (`pip install -U yt-dlp`) because sites change often.
 
 
-## Asset ID mode
-`POST /api/info` with `{"by_id":true,"site":"storyblocks.com","asset_id":"..."}` finds the asset page on that website and returns its details plus the resolved page `url`, which the page then passes to `/api/download?mode=asset`. Known sites are listed in `SITE_PAGES` in `app.py`; for any other site, paste an address containing `{id}` (for example `example.com/item/{id}`).

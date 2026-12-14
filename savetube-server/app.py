@@ -2,7 +2,6 @@
 
 Endpoints used by the page:
   GET  /api/health
-  POST /api/info      {"by_id": true, "site": "storyblocks.com", "asset_id": "..."}  (Asset ID mode, returns the page "url")
   POST /api/info      {"url": "..."}  -> title, thumbnail, site, uploader, duration, heights
   GET  /api/download  ?url=&mode=audio|video&abr=320 | &height=720 | mode=asset (stock-site preview + asset ID)
 """
@@ -136,155 +135,29 @@ def _asset_id(text, url, ld):
     return m.group(1) if m else ""
 
 
-# ---------------- asset ID -> page address ----------------
-# Known websites: where an asset ID lives. {id} is replaced by the ID the person typed.
-SITE_PAGES = {
-    "storyblocks.com":   ["https://www.storyblocks.com/audio/stock/{id}", "https://www.storyblocks.com/video/stock/{id}"],
-    "videohive.net":     ["https://videohive.net/item/-/{id}"],
-    "audiojungle.net":   ["https://audiojungle.net/item/-/{id}"],
-    "elements.envato.com": ["https://elements.envato.com/{id}"],
-    "envato.com":        ["https://elements.envato.com/{id}"],
-    "pond5.com":         ["https://www.pond5.com/stock-footage/item/{id}", "https://www.pond5.com/stock-music/item/{id}"],
-    "motionarray.com":   ["https://motionarray.com/stock-video/{id}/", "https://motionarray.com/royalty-free-music/{id}/"],
-    "pexels.com":        ["https://www.pexels.com/video/{id}/"],
-    "pixabay.com":       ["https://pixabay.com/videos/id-{id}/", "https://pixabay.com/music/id-{id}/", "https://pixabay.com/sound-effects/id-{id}/"],
-    "freesound.org":     ["https://freesound.org/s/{id}/"],
-    "mixkit.co":         ["https://mixkit.co/free-stock-music/{id}/", "https://mixkit.co/free-sound-effects/{id}/"],
-}
-# Search pages used to find an asset by its ID when the ID is not part of the page address
-# (for example Storyblocks "SBA-300462931"). {id} is replaced by the ID.
-SITE_SEARCH = {
-    "storyblocks.com":   ["https://www.storyblocks.com/audio/search/{id}", "https://www.storyblocks.com/video/search/{id}", "https://www.storyblocks.com/all-video/search/{id}"],
-    "elements.envato.com": ["https://elements.envato.com/all-items/{id}"],
-    "envato.com":        ["https://elements.envato.com/all-items/{id}"],
-    "videohive.net":     ["https://videohive.net/search?term={id}"],
-    "audiojungle.net":   ["https://audiojungle.net/search?term={id}"],
-    "pond5.com":         ["https://www.pond5.com/search?kw={id}", "https://www.pond5.com/stock-footage/item/{id}"],
-    "motionarray.com":   ["https://motionarray.com/browse/?search={id}"],
-    "pexels.com":        ["https://www.pexels.com/search/videos/{id}/"],
-    "pixabay.com":       ["https://pixabay.com/videos/search/{id}/", "https://pixabay.com/music/search/{id}/"],
-    "freesound.org":     ["https://freesound.org/search/?q={id}"],
-    "mixkit.co":         ["https://mixkit.co/free-stock-music/?q={id}"],
-}
-# Used when the person pastes a website we do not know. They can also paste an address containing {id}.
-GENERIC_PATHS = ["/item/{id}", "/asset/{id}", "/video/{id}", "/audio/{id}", "/stock-footage/{id}", "/stock-music/{id}", "/music/{id}", "/sound/{id}", "/{id}"]
-
-
-def _site_host(site):
-    s = (site or "").strip()
-    s = re.sub(r"^https?://", "", s, flags=re.I)
-    return s.split("/")[0].split("?")[0].lower().removeprefix("www.")
-
-
-def asset_candidates(site, asset_id):
-    aid = re.sub(r"[^A-Za-z0-9_.-]", "", (asset_id or "").strip())
-    if not aid:
-        raise StockError("Enter the asset ID.")
-    raw = (site or "").strip()
-    if not raw:
-        raise StockError("Choose or paste the website the asset is on.")
-    if "{id}" in raw:  # e.g. https://example.com/item/{id}
-        raw = raw.replace("%7Bid%7D", aid).replace("{id}", aid)
-        u = clean_url(raw if raw.lower().startswith("http") else "https://" + raw)
-        if not u:
-            raise StockError("That website address is not valid.")
-        return [u]
-    host = _site_host(raw)
-    if not host or "." not in host:
-        raise StockError("That website name is not valid.")
-    for d, pages in SITE_PAGES.items():
-        if host == d or host.endswith("." + d):
-            if d == "storyblocks.com" and re.match(r"SB[A-Z]-?\d", aid, re.I):
-                return []  # Storyblocks asset IDs (SBA-..., SBV-...) are not in the page address: found by search
-            return [x.replace("{id}", aid) for x in pages]
-    base = "https://" + host
-    return [base + g.replace("{id}", aid) for g in GENERIC_PATHS]
-
-
-def asset_searches(site, asset_id):
-    aid = re.sub(r"[^A-Za-z0-9_.-]", "", (asset_id or "").strip())
-    host = _site_host(site)
-    if not host or "{id}" in (site or ""):
-        return []
-    for d, pages in SITE_SEARCH.items():
-        if host == d or host.endswith("." + d):
-            return [x.replace("{id}", aid) for x in pages]
-    base = "https://" + host
-    return [base + "/search?q=" + aid, base + "/search?term=" + aid, base + "/search/" + aid, base + "/?s=" + aid]
-
-
-_ITEM = re.compile(r"/(stock|item|asset|stock-footage|stock-music|video|videos|audio|music|sound|sounds|s|sound-effects|free-stock-music|royalty-free-music|stock-video)/", re.I)
-
-
-def search_links(search_url, aid, host):
-    """Open a website's search page for this ID and return result pages that carry it."""
-    try:
-        r = _get(search_url, referer="https://" + host + "/")
-    except Exception:
-        return []
-    if r.status_code >= 400:
-        return []
-    raw = r.content[:3_000_000].decode(r.encoding or "utf-8", "ignore")
-    t = raw.replace("\\/", "/").replace("\\u002F", "/").replace("&amp;", "&")
-    base = ".".join(host.split(".")[-2:])
-    found, seen = [], set()
-    for h in re.findall(r"(?:href=|\"url\":\s*)[\"']([^\"'#]+)", t):
-        u = urljoin(r.url, html.unescape(h.strip()))
-        hh = (urlparse(u).hostname or "").lower()
-        if u in seen or not (hh == base or hh.endswith("." + base)) or "/search" in urlparse(u).path.lower():
-            continue
-        seen.add(u)
-        found.append(u)
-    low = aid.lower()
-    exact = [u for u in found if low in u.lower()]
-    items = [u for u in found if _ITEM.search(urlparse(u).path) and u not in exact]
-    page_has_id = low in t.lower()
-    return (exact + (items[:3] if page_has_id else []))[:6]
-
-
-def resolve_asset(site, asset_id):
-    """Find the asset: try its page address first, then search the website for the ID."""
-    aid = re.sub(r"[^A-Za-z0-9_.-]", "", (asset_id or "").strip())
-    last = ""
-    tried = set()
-
-    def attempt(u):
-        nonlocal last
-        if u in tried:
-            return None
-        tried.add(u)
-        try:
-            return u, extract_stock(u)
-        except StockError as e:
-            last = str(e)
-        except Exception:
-            last = "Could not open that page."
-        return None
-
-    raw = (site or "").strip()
-    if re.match(r"https?://", raw, re.I) and "{id}" not in raw and urlparse(raw).path.strip("/"):
-        direct = clean_url(raw)  # a full asset page address was pasted as the website: use it as it is
-        hit = direct and attempt(direct)
-        if hit:
-            return hit
-    for u in asset_candidates(site, asset_id):
-        hit = attempt(u)
-        if hit:
-            return hit
-    host = _site_host(site)
-    for su in asset_searches(site, asset_id):
-        for u in search_links(su, aid, host):
-            hit = attempt(u)
-            if hit:
-                return hit
-    raise StockError("Could not find asset " + aid + " on " + (host or "that website") + ". " + (last or "") +
-                     " Check the ID and the website, or switch to Paste link and paste the asset page address.")
-
-
 _CACHE = {}
 
 
+def _pond5_clean(url):
+    """Pond5 item links: drop tracking/search parameters, keep /<type>/item/<id>."""
+    p = urlparse(url)
+    if (p.hostname or "").lower().removeprefix("www.").endswith("pond5.com"):
+        m = re.search(r"/item/(\d+)", p.path)
+        if m:
+            return "https://www.pond5.com" + p.path[:m.end()]
+    return url
+
+
+def _pond5_previews(t):
+    """Preview file addresses that Pond5 puts in the page data (keys like previewUrl / videoPreview / audioPreview)."""
+    out = []
+    for m in re.finditer(r'"(?:preview[A-Za-z]*|[A-Za-z]*[Pp]review(?:Url|URL)?|mp4|mp3|hls|stream[A-Za-z]*)"\s*:\s*"(https?://[^"]+)"', t):
+        out.append(m.group(1))
+    return out
+
+
 def extract_stock(url):
+    url = _pond5_clean(url)
     hit = _CACHE.get(url)
     if hit and time.time() - hit[0] < 600:
         return hit[1]
@@ -313,6 +186,8 @@ def extract_stock(url):
     cand += re.findall(r"<(?:audio|video|source)[^>]+src=[\"']([^\"']+)", t, re.I)
     hits = re.findall(r"https?://[^\s\"'<>\\]+?\.(?:mp3|wav|m4a|aac|ogg|mp4|webm|mov|m3u8)(?:\?[^\s\"'<>\\]*)?", t, re.I)
     cand += sorted(hits, key=lambda x: 0 if "preview" in x.lower() else 1)
+    if "pond5.com" in (urlparse(url).hostname or ""):
+        cand = _pond5_previews(t) + cand
     seen, files = set(), []
     for c in cand:
         c = urljoin(r.url, html.unescape(c.strip()))
@@ -344,11 +219,9 @@ def extract_stock(url):
     return out
 
 
-def _stock_json(url, s=None, typed_id=""):
+def _stock_json(url, s=None):
     s = s or extract_stock(url)
     d = {k: s[k] for k in ("title", "thumbnail", "site", "uploader", "duration", "asset_id", "kind", "ext")}
-    if typed_id:  # the person typed this ID, so always show it
-        d["asset_id"] = typed_id
     return jsonify(**d, heights=[], stock=True, url=url)
 
 
@@ -374,22 +247,70 @@ def _asset_file(url, tmp):
     return path
 
 
+
+# ---------------- make downloads open in QuickTime / Premiere / After Effects ----------------
+# YouTube's "best" video is usually AV1 (+ Opus audio). QuickTime, Premiere Pro and After Effects
+# cannot read AV1, so every video is checked and, if needed, converted to H.264 + AAC in an .mp4.
+import subprocess
+
+
+def _ffmpeg_exe():
+    return shutil.which("ffmpeg") or "ffmpeg"
+
+
+def _codecs(path):
+    """(video codec, audio codec) of a file, read from ffmpeg's stream info. '' when absent."""
+    try:
+        p = subprocess.run([_ffmpeg_exe(), "-hide_banner", "-i", path], capture_output=True, text=True, timeout=60)
+    except Exception:
+        return "h264", "aac"  # cannot check: leave the file alone
+    v = re.search(r"Stream #\S+.*?: Video: (\w+)", p.stderr)
+    a = re.search(r"Stream #\S+.*?: Audio: (\w+)", p.stderr)
+    return (v.group(1).lower() if v else ""), (a.group(1).lower() if a else "")
+
+
+def _editor_friendly(path):
+    """Return a path to an .mp4 with H.264 video and AAC/MP3 audio (copying streams that are already fine)."""
+    v, a = _codecs(path)
+    v_ok, a_ok = v in ("", "h264"), a in ("", "aac", "mp3")
+    if v_ok and a_ok and path.lower().endswith((".mp4", ".m4v")):
+        return path
+    base = os.path.splitext(path)[0]
+    out = base + ".converted.mp4"
+    head = [_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", path, "-map", "0:v:0?", "-map", "0:a:0?"]
+    tail = ["-c:a", "copy"] if a_ok else ["-c:a", "aac", "-b:a", "256k"]
+    tail += ["-movflags", "+faststart", out]
+    if v_ok:
+        attempts = [["-c:v", "copy"]]
+    else:  # software H.264 first, Apple hardware encoder as a fallback
+        attempts = [["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"],
+                    ["-c:v", "h264_videotoolbox", "-b:v", "20M", "-pix_fmt", "yuv420p"]]
+    for enc in attempts:
+        try:
+            r = subprocess.run(head + enc + tail, capture_output=True, timeout=3000)
+        except Exception:
+            continue
+        if r.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 0:
+            final = base + ".mp4"
+            if final == path:
+                os.replace(out, final)
+            else:
+                os.remove(path)
+                os.replace(out, final)
+            return final
+    if os.path.exists(out):
+        os.remove(out)
+    return path
+
+
 @app.get("/api/health")
 def health():
-    return jsonify(ok=True, asset_id_mode=True)
+    return jsonify(ok=True)
 
 
 @app.post("/api/info")
 def info():
     body = request.get_json(silent=True) or {}
-    if body.get("by_id"):  # Asset ID mode: website + asset ID instead of a link
-        try:
-            page, s = resolve_asset(body.get("site"), body.get("asset_id"))
-            return _stock_json(page, s, re.sub(r"[^A-Za-z0-9_.-]", "", str(body.get("asset_id") or "")))
-        except StockError as e:
-            return jsonify(error=str(e)), 400
-        except Exception:
-            return jsonify(error="Could not read that asset. Check the ID and the website."), 400
     url = clean_url(body.get("url"))
     if not url:
         return jsonify(error="Enter a valid link starting with http."), 400
@@ -436,7 +357,10 @@ def download():
         else:
             h = re.sub(r"\D", "", request.args.get("height", ""))
             sel = f"[height<={h}]" if h and h != "0" else ""
-            o.update(format=f"bestvideo{sel}+bestaudio/best{sel}/best", merge_output_format="mp4")
+            # Prefer H.264 + AAC (plays in QuickTime and opens in Premiere / After Effects). 4K exists only as
+            # VP9/AV1 on YouTube, so anything else is converted to H.264 below.
+            o.update(format=f"bestvideo{sel}+bestaudio/best{sel}/best", merge_output_format="mp4",
+                     format_sort=["res", "vcodec:h264", "acodec:aac", "ext:mp4:m4a"])
         if mode != "asset":
             with yt_dlp.YoutubeDL(o) as y:
                 y.download([url])
@@ -444,6 +368,8 @@ def download():
             if not files:
                 raise RuntimeError("no file")
             path = os.path.join(tmp, files[0])
+        if path.lower().endswith((".mp4", ".mkv", ".webm", ".mov", ".m4v")):
+            path = _editor_friendly(path)
     except Exception as e:
         shutil.rmtree(tmp, ignore_errors=True)
         LIMIT.release()

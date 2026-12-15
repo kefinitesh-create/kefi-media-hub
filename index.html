@@ -2089,7 +2089,14 @@ function getApp(){
   var ua=navigator.userAgent,n=document.getElementById('instnote'),repo=window.KEFI_REPO||'';
   function say(t){n.innerHTML=t;n.classList.add('on')}
   if(/Android|iPhone|iPad|iPod/.test(ua)){say('The desktop app is for Windows computers. Open this page on your computer.');return}
-  if(!/Windows/.test(ua)){say('The desktop app is for Windows for now. On a Mac, use <b>Add to desktop</b> on the left.');return}
+  if(/Macintosh|Mac OS X/.test(ua)){
+    if(!repo&&/\.github\.io$/.test(location.hostname)){var rr=location.pathname.split('/')[1];if(rr)repo=location.hostname.split('.')[0]+'/'+rr}
+    if(!repo){say('Download link not set yet. Admin: add your GitHub repo to KEFI_REPO in cloud-config.js.');return}
+    var mb='https://github.com/'+repo+'/releases/latest/download/';
+    say('Choose your Mac:<br><a href="'+mb+(window.KEFI_APP_FILE_MAC_ARM||'Kefi-Buddy-Mac-AppleSilicon.zip')+'" style="color:inherit;font-weight:700;text-decoration:underline">⬇ Apple Silicon (M1, M2, M3, M4)</a> &nbsp;·&nbsp; <a href="'+mb+(window.KEFI_APP_FILE_MAC_INTEL||'Kefi-Buddy-Mac-Intel.zip')+'" style="color:inherit;font-weight:700;text-decoration:underline">⬇ Intel Mac</a><br>(Not sure? Apple menu → About This Mac. "Chip: Apple…" means Apple Silicon.)<br><br>When it finishes: open the zip, drag <b>Kefi Buddy</b> into <b>Applications</b>, then <b>right-click it → Open</b> the first time (it is not Apple-notarized). Then tap <b>Kefi buddy → Add Kefi Buddy to my desktop</b>.<br><br><b>Updating?</b> Kefi icon in the menu bar → <b>Quit Kefi</b>, then drag the new one into Applications and choose <b>Replace</b>. Your data stays.');
+    return;
+  }
+  if(!/Windows/.test(ua)){say('The desktop app is for Windows and Mac computers. Open this page on one of them.');return}
   var url=window.KEFI_APP_URL||'';
   if(!url){
     if(!repo&&/\.github\.io$/.test(location.hostname)){var r=location.pathname.split('/')[1];if(r)repo=location.hostname.split('.')[0]+'/'+r}
@@ -2728,11 +2735,11 @@ applySaved('image');sync();resetHist();
   }else{
     /* in a browser: a floating buddy needs the desktop app, so send people to download it first */
     go.hidden=true;
-    if(/Android|iPhone|iPad|iPod/i.test(ua)){note.textContent='The desktop buddy is for Windows computers. Open this page on your computer to get it.'}
+    if(/Android|iPhone|iPad|iPod/i.test(ua)){note.textContent='The desktop buddy is for Windows and Mac computers. Open this page on your computer to get it.'}
     else{
       dl.textContent='⬇ Download Kefi Media Hub app';dl.href='#inst';dl.removeAttribute('target');dl.hidden=false;
       dl.onclick=function(e){e.preventDefault();box.hidden=true;var s=document.getElementById('inst');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})};
-      note.textContent='To put Kefi Buddy on your desktop: 1) tap Download and get the app from the download area at the bottom of this page, 2) extract it and open Kefi Buddy.exe, 3) tap Kefi buddy → Add Kefi Buddy to my desktop.';
+      note.textContent='To put Kefi Buddy on your desktop: 1) tap Download and get the app from the download area at the bottom of this page, 2) install it (Windows: extract the zip and open Kefi Buddy.exe; Mac: drag Kefi Buddy to Applications), 3) tap Kefi buddy → Add Kefi Buddy to my desktop.';
     }
   }
   pill.onclick=function(){box.hidden=!box.hidden;if(E&&!box.hidden)window.kefiBuddy.get().then(function(s){goLabel(!!s.on)})};

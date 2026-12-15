@@ -42,6 +42,9 @@ The floating buddy only exists in the **Kefi Media Hub desktop app** (browsers c
 ## Website updates reach the app
 The installed app opens the live site (`https://kefinitesh-create.github.io/kefi-media-hub/`), so changes you publish to the website show in the app the next time its Hub window opens. If the computer is offline, the app uses the copy packed inside it. The floating buddy and its wheel are packed in the installer, so changing those needs a new release. To point the app at another address, edit `HUB_URL` at the top of `main.js`.
 
+## Mac version
+`Kefi-Buddy-Mac-AppleSilicon.zip` (M1 to M4) and `Kefi-Buddy-Mac-Intel.zip` are the same app packed for macOS (ad-hoc signed, not notarized). Attach both to the Release next to `Kefi-Buddy-Windows.zip`, keeping these exact names. On a Mac the website's download area offers both links.
+
 ## Notes
 - Uploaded files (fonts, logos, outros) and all data stay inside each app/browser on that device. Different installs don't share data.
 - On Android, Chrome's Install app (option 1) is the most reliable; the .apk can't save downloaded files from inside the app.

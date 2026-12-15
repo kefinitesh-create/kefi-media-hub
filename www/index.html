@@ -934,7 +934,7 @@ span.amt{cursor:default}
     <h2 class="rv d1">Get the Kefi <em>desktop app.</em></h2>
     <div class="ic2 rv d2">
       <div class="ib"><div class="e2">💻</div><b>Desktop</b><p>Opens in its own window from your desktop, Dock or taskbar.</p><button class="pill" onclick="installApp('d')"><span>Add to desktop</span><i>↓</i></button></div>
-      <div class="ib"><div class="e2">🚀</div><b>Kefi app + buddy</b><p>Install the newest app. It replaces the old version and keeps your data.</p><button class="pill" id="getApp" onclick="getApp()"><span>Install new version</span><i>↓</i></button></div>
+      <div class="ib"><div class="e2">🚀</div><b>Kefi app + buddy</b><p>Download the newest app. Updating replaces the old files and keeps your data.</p><button class="pill" id="getApp" onclick="getApp()"><span>Download new version</span><i>↓</i></button></div>
     </div>
     <p style="text-align:center;margin:16px 0 0;font-size:13px;opacity:.7">On a phone? <a href="#" onclick="installApp('m');return false" style="color:inherit;text-decoration:underline">Add to home screen</a></p>
     <p id="instnote" role="status"></p>
@@ -2088,16 +2088,18 @@ function installApp(k){
 function getApp(){
   var ua=navigator.userAgent,n=document.getElementById('instnote'),repo=window.KEFI_REPO||'';
   function say(t){n.innerHTML=t;n.classList.add('on')}
-  if(/Android|iPhone|iPad|iPod/.test(ua)){say('The desktop app is for Windows and Mac computers. Open this page on your computer.');return}
-  if(!repo&&/\.github\.io$/.test(location.hostname)){var r=location.pathname.split('/')[1];if(r)repo=location.hostname.split('.')[0]+'/'+r}
-  if(!repo){say('Download link not set yet. Admin: add your GitHub repo to KEFI_REPO in cloud-config.js.');return}
-  var base='https://github.com/'+repo+'/releases/latest',win=/Windows/.test(ua),a=document.createElement('a');
-  a.href=win?base+'/download/Kefi-Buddy-Setup.exe':base;a.rel='noopener';if(!win)a.target='_blank';
-  document.body.appendChild(a);a.click();a.remove();
-  say(win?'Downloading the new Kefi app. Open <b>Kefi-Buddy-Setup.exe</b> when it finishes: it replaces the old version and keeps your data. If Windows warns, choose <b>More info → Run anyway</b>. If it says Kefi is still running, right-click the Kefi icon near the clock, choose <b>Quit Kefi</b>, then try again.'
-   :'Opening the download page. Pick the <b>.dmg</b> for your Mac (Apple Silicon or Intel), open it and drag Kefi to Applications to replace the old version.');
+  if(/Android|iPhone|iPad|iPod/.test(ua)){say('The desktop app is for Windows computers. Open this page on your computer.');return}
+  if(!/Windows/.test(ua)){say('The desktop app is for Windows for now. On a Mac, use <b>Add to desktop</b> on the left.');return}
+  var url=window.KEFI_APP_URL||'';
+  if(!url){
+    if(!repo&&/\.github\.io$/.test(location.hostname)){var r=location.pathname.split('/')[1];if(r)repo=location.hostname.split('.')[0]+'/'+r}
+    if(!repo){say('Download link not set yet. Admin: add your GitHub repo to KEFI_REPO in cloud-config.js.');return}
+    url='https://github.com/'+repo+'/releases/latest/download/'+(window.KEFI_APP_FILE||'Kefi-Buddy-Windows.zip');
+  }
+  var a=document.createElement('a');a.href=url;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  say('Downloading the Kefi app. When it finishes: <b>right-click the zip → Extract All</b>, open the <b>Kefi Buddy</b> folder and double-click <b>Kefi Buddy.exe</b>. If Windows warns, choose <b>More info → Run anyway</b>. Then tap <b>Kefi buddy → Add Kefi Buddy to my desktop</b>.<br><br><b>Updating?</b> Right-click the Kefi icon near the clock and choose <b>Quit Kefi</b>, then extract the new files over the old folder. Your data stays.');
 }
-if(window.kefiBuddy&&window.kefiBuddy.set){var ga=document.querySelector('#getApp span');if(ga)ga.textContent='Update to new version'}
+if(window.kefiBuddy&&window.kefiBuddy.set){var ga=document.querySelector('#getApp span');if(ga)ga.textContent='Download update'}
 
 /* ---------- search + company filter (nav) + skip ---------- */
 function skipEnd(){scrollTo({top:document.documentElement.scrollHeight,behavior:reduce?'auto':'smooth'})}
@@ -2726,16 +2728,11 @@ applySaved('image');sync();resetHist();
   }else{
     /* in a browser: a floating buddy needs the desktop app, so send people to download it first */
     go.hidden=true;
-    if(/Android|iPhone|iPad|iPod/i.test(ua)){note.textContent='The desktop buddy is for Windows and Mac computers. Open this page on your computer to get it.'}
+    if(/Android|iPhone|iPad|iPod/i.test(ua)){note.textContent='The desktop buddy is for Windows computers. Open this page on your computer to get it.'}
     else{
-      var repo=window.KEFI_REPO||'';
-      if(!repo&&/\.github\.io$/.test(location.hostname)){var r=location.pathname.split('/')[1];if(r)repo=location.hostname.split('.')[0]+'/'+r}
-      var win=/Windows/i.test(ua);
-      dl.textContent=win?'⬇ Download Kefi Media Hub app (.exe)':'⬇ Download Kefi Media Hub app (Mac)';
-      if(repo){var base='https://github.com/'+repo+'/releases/latest';dl.href=win?base+'/download/Kefi-Buddy-Setup.exe':base}
-      else dl.onclick=function(e){e.preventDefault();note.textContent='Download link not set yet. Admin: add your GitHub repo to KEFI_REPO in cloud-config.js.'};
-      dl.hidden=false;
-      note.textContent='To put Kefi Buddy on your desktop: 1) download and install the Kefi Media Hub app, 2) open it, 3) tap Kefi buddy → Add Kefi Buddy to my desktop.';
+      dl.textContent='⬇ Download Kefi Media Hub app';dl.href='#inst';dl.removeAttribute('target');dl.hidden=false;
+      dl.onclick=function(e){e.preventDefault();box.hidden=true;var s=document.getElementById('inst');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})};
+      note.textContent='To put Kefi Buddy on your desktop: 1) tap Download and get the app from the download area at the bottom of this page, 2) extract it and open Kefi Buddy.exe, 3) tap Kefi buddy → Add Kefi Buddy to my desktop.';
     }
   }
   pill.onclick=function(){box.hidden=!box.hidden;if(E&&!box.hidden)window.kefiBuddy.get().then(function(s){goLabel(!!s.on)})};
